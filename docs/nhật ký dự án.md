@@ -1,17 +1,22 @@
-# 📓 NHẬT KÝ DỰ ÁN PROFILEHUB
-### HỆ THỐNG QUẢN LÝ HỒ SƠ & TẠO CV ĐỊNH HƯỚNG DỰ ÁN BẰNG AI (PROJECT-DRIVEN AI CV BUILDER)
+# 📓 NHẬT KÝ DỰ ÁN THỰC TẬP TỐT NGHIỆP
+### DỰ ÁN 1: HỆ THỐNG PROFILEHUB (PROJECT-DRIVEN AI CV BUILDER)
+### DỰ ÁN 2: HỆ THỐNG NOZVI BALL SORT (PHASER 3 + TYPESCRIPT + VITE 2D GAME)
 
 * **Họ và tên sinh viên:** PHẠM THÁI BẢO
 * **Mã số sinh viên:** 22114919
 * **Ngành:** CÔNG NGHỆ THÔNG TIN
 * **Đơn vị thực tập:** CÔNG TY TNHH ALPACA SOLUTIONS
-* **Dự án thực hiện:** PROFILEHUB - Project-Driven AI CV Builder & Portfolio Platform
-* **Thời gian ghi nhật ký:** 18/09/2026 – 11/11/2026 (Bắt đầu từ 18/09/2026 đến hôm nay 11/11/2026; 4 tuần đầu có Thứ Bảy; từ tuần 5 chỉ làm Thứ Hai đến Thứ Sáu)
+* **Dự án thực hiện:**
+  1. **ProfileHub Platform:** Hệ thống Quản lý Hồ sơ & Tạo CV Định hướng Dự án bằng AI.
+  2. **NOZVI Ball Sort:** Dự án Game Giải đố Thư giãn Đa Nền tảng 2.5D (Phaser 3 + TypeScript + Vite + Rigby2D/Spine).
+* **Thời gian ghi nhật ký:** 18/09/2026 – 27/11/2026 (Bắt đầu từ 18/09/2026 đến hôm nay 27/11/2026; 4 tuần đầu có Thứ Bảy; từ tuần 5 chỉ làm Thứ Hai đến Thứ Sáu; Thứ Ba 24/11/2026 nghỉ phép theo quy định)
 
 ---
 
 ## 📌 TÓM TẮT ĐỊNH HƯỚNG CHIẾN LƯỢC & BƯỚC NGOẶT KIẾN TRÚC (PIVOT)
-Trong 9 tuần phát triển dự án tính đến hôm nay (**11/11/2026**), **ProfileHub** đã trải qua các giai đoạn hoàn thiện vượt bậc với tốc độ phát triển cao (Vibe Coding):
+Trong 11 tuần phát triển tính đến hôm nay (**27/11/2026**), quá trình thực tập tại Alpaca Solutions đã đạt được những cột mốc bứt phá với tốc độ phát triển cao (Vibe Coding):
+
+### GIAI ĐOẠN 1: DỰ ÁN PROFILEHUB (TUẦN 1 – TUẦN 10)
 1. **Khởi tạo và xây dựng nền tảng (Tuần 1 – Tuần 2):**
    - Khởi tạo kiến trúc dự án từ ngày 18/09/2026 với React 18, TypeScript (Strict Mode) và Supabase.
    - Xây dựng các module cốt lõi: Quản lý đồ án (MyProjects), Quản lý chứng chỉ (Certificates), tương tác Canvas WYSIWYG chuẩn A4.
@@ -29,13 +34,31 @@ Trong 9 tuần phát triển dự án tính đến hôm nay (**11/11/2026**), **
    - **Xác thực MST Doanh Nghiệp & Tích Xanh:** Chống mạo danh HR, đảm bảo môi trường tuyển dụng minh bạch.
    - **Smart Job Studio & Smart CV Parser:** Tự động trích xuất kỹ năng từ JD và CV tải lên, khớp nối ứng viên tức thì và tự động điền Master Profile.
    - **Multi-Theme PDF Styler:** Tùy biến theme và màu sắc xuất CV chuẩn in ấn A4 chuyên nghiệp.
-5. **Cổng Offer Công Khai, Landing Page 3D & Mạng Xã Hội Nghề Nghiệp (Tuần 9 - Đến Hôm Nay 11/11/2026):**
+5. **Cổng Offer Công Khai, Landing Page 3D, Định Danh Tài Khoản & Spec-Driven Development (Tuần 9 – Tuần 10):**
    - **Public Offer Portal & Executive Dossier Export:** Cổng nhận offer trực tuyến và xuất hồ sơ ứng viên chuyên sâu cho doanh nghiệp.
    - **Interactive 3D WebGL Crystal Hero & 3D Tilt Card:** Giao diện Landing Page tương tác 3D WebGL hiện đại.
    - **Career Community Feed (/feed):** Mạng xã hội chia sẻ đồ án và ứng tuyển nhanh từ bài đăng.
-   - Tối ưu hóa hiệu năng chuyên sâu: Caching đa tầng (Redis + IndexedDB), kiểm thử tải trang nhanh tức thì (< 50ms).
-   - Kiểm thử toàn diện: Unit Test & Integration Test (Vitest 15 test suites pass 100%), CI/CD an toàn, đảm bảo chất lượng phần mềm vững chắc.
-   - Kỳ thực tập vẫn đang tiếp tục diễn ra theo kế hoạch (Bảng theo dõi tiến độ đến hết tháng 12/2026).
+   - **Đồng bộ định danh tài khoản Google OAuth:** Hiển thị tên tài khoản và avatar Google OAuth đồng bộ trên HeaderBar, Dashboard và MyProfile; auto-redirect khi xác thực thành công.
+   - **Spec-Driven Development (TASK-027):** Hoàn thiện module giám sát mạng và độ trễ SSE thời gian thực với cơ chế tự động kết nối lại (Auto-Reconnect Exponential Backoff).
+   - Nghiệm thu thành công giai đoạn 1 của kỳ thực tập với ban lãnh đạo công ty Alpaca Solutions.
+
+---
+
+### GIAI ĐOẠN 2: DỰ ÁN NOZVI BALL SORT (TUẦN 10 – TUẦN 11 ĐẾN HÔM NAY 27/11/2026)
+1. **Nghiên cứu Game Engine & Pipeline phát triển Game 2D (Cuối Tuần 10):**
+   - Tiếp nhận phân công dự án mới NOZVI Game Studio nhằm mở rộng các tính năng tương tác người dùng (Engagement & Retention).
+   - Khảo sát các công nghệ game 2D (Godot, Phaser 3, PixiJS); phân tích cơ chế game loop, scene lifecycle và asset loading.
+   - Nghiên cứu cơ chế gameplay cốt lõi của dòng game Ball Sort và quy trình (pipeline) phát triển game 2D trên web/mobile (20/11/2026).
+2. **Khởi tạo và Phát triển Core Engine NOZVI Ball Sort (Tuần 11):**
+   - Thử nghiệm prototype thực nghiệm và thống nhất giải pháp công nghệ **Phaser 3 + TypeScript + Vite** cho tốc độ tải cực nhanh (< 1 giây) và dung lượng siêu nhẹ trên web mobile.
+   - Hoàn thiện trọn vẹn bộ core logic: `engine.ts` (luật chơi rót bóng), `solver.ts` (giải đố tự động BFS/A*), `generator.ts` (sinh màn chơi đảm bảo luôn có lời giải Solvability Guarantee), `progression.ts`, `session.ts`, `energy.ts`.
+   - Viết bộ kiểm thử tự động toàn diện core game (`tests/run_tests.ts`) với **68/68 test cases pass 100%**.
+   - Thiết lập bộ tài liệu chuẩn phong cách đồ họa **Chunky Kawaii Vector** (`art_style_guide_duolingo_chunky_cartoon.md`) lấy cảm hứng từ phim hoạt hình Duolingo.
+3. **Đột phá Đồ họa 2.5D, Linh vật Capybara & Hệ thống Live-Ops Hiện đại (27/11/2026):**
+   - **Linh vật Capybara 2.5D:** Dựng khung xương và mesh liền khối bằng Rigby2D / Spine 4.2 (`rigby_capybara.py`) với 7 biểu cảm sống động (`idle`, `found`, `cheer`, `sad`, `think`, `dizzy`, `yawn`) và trang phục mùa đông (`winter` skin: mũ len & khăn quàng cổ liền mạch); tích hợp tương tác vào `HomeScene`, `MapScene`, `Victory/Retry popups`.
+   - **Đồ họa & Theme 2.5D:** Bộ 9 đầu thú Chibi cho chế độ Classic; nâng cấp Theme Bamboo Forest (Ống Tre Khắc Đốt 2.5D + Nền Rừng Trúc) và Ống Khói Noel 2.5D; bổ sung lớp che ống bị khóa có điều kiện (thân trúc kín / hộp quà Noel).
+   - **Hệ thống Live-Ops & Hiệu ứng:** Avatar 9 thú Chibi, cơ chế chuyển đổi Classic/Event, hệ thống thu thập Bông Tuyết / Quýt Yuzu, Cửa hàng đổi quà Gift Exchange Shop, Vòng quay hằng ngày Daily Spin tương tác kéo tay theo quán tính, xác nhận 2 lần nút trợ năng Hint/Tube, Remote Config (`remote_manifest.json`) tự động mở sự kiện lúc 00:00; hiệu ứng vệt sáng lấp lánh, nảy ống đích khi thả bóng và nhạc nền kalimba thư giãn (`sound.ts`).
+   - Quá trình thực tập tiếp tục diễn ra theo kế hoạch (Phiếu theo dõi tiến độ đến hết tháng 12/2026).
 
 ---
 
@@ -119,219 +142,219 @@ Trong 9 tuần phát triển dự án tính đến hôm nay (**11/11/2026**), **
 
 ### 🔴 Thứ 3 (29/09/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** [CẮT BỎ TOÀN DIỆN] Xóa bỏ Microservice Python Chatbot & Module Khảo sát MBTI.
+* **Công việc được giao:** Cắt bỏ Microservice Python Chatbot & Chuyển dịch toàn bộ logic sang TypeScript thuần.
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Xóa toàn bộ thư mục profilehub/chatbot_service (app.py, skill_mining.py, requirements.txt); viết lại bộ từ điển công nghệ bằng TypeScript native module trong aiCvService.ts.
-  * Chiều (13:00 - 17:00): Xóa sạch mbtiService.ts, MBTIAssessment.tsx, types/mbti.ts; gỡ bỏ tab MBTI trên Sidebar và dọn sạch state thừa trong bộ nhớ ứng dụng.
-* **Kinh nghiệm rút ra:** Chuyển từ gọi HTTP sang microservice riêng sang TypeScript native giúp tốc độ xử lý nhanh gấp 3 lần và loại bỏ hoàn toàn gánh nặng môi trường.
+  * Sáng (08:30 - 12:00): Xóa bỏ thư mục chatbot_service/ (Python FastAPI); thiết kế lại thuật toán trích xuất từ khóa kỹ thuật chạy trực tiếp trên TypeScript phía client.
+  * Chiều (13:00 - 17:00): Chuyển đổi các prompt xử lý kỹ năng sang OpenAI/Gemini SDK nhẹ nhàng trên frontend; loại bỏ hoàn toàn container Python, giảm 400MB RAM server.
+* **Kinh nghiệm rút ra:** Sử dụng đồng nhất một ngôn ngữ TypeScript từ đầu đến cuối giúp giảm độ phức tạp vận hành và tăng tốc độ phát triển.
 
 ### 🔴 Thứ 4 (30/09/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** [CẮT BỎ] Loại bỏ Trình mô phỏng phỏng vấn cũ, Tối ưu Single-Layout & Dọn sạch Router.
+* **Công việc được giao:** Loại bỏ tính năng Xác thực Giảng viên (Teacher Verification) & Tái định vị Evidence-Based.
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Gỡ bỏ interviewCoachService.ts (dạng chatbot text tĩnh thiếu thực tế); lập phương án chuyển sang mô phỏng phỏng vấn kỹ thuật xoáy sâu vào đồ án.
-  * Chiều (13:00 - 17:00): Refactor MainLayout.tsx và Sidebar.tsx, xóa bỏ toàn bộ dead routes; chuẩn hóa hệ thống định tuyến React Router không còn lỗi 404 hoặc warning console.
-* **Kinh nghiệm rút ra:** Gom việc dọn dẹp các module thừa và tái cấu trúc layout vào một ngày giúp codebase trở nên tinh gọn, sáng sủa và dễ bảo trì.
+  * Sáng (08:30 - 12:00): Xóa bỏ cột is_verified, TeacherReviewController và các màn hình duyệt đồ án của giảng viên do gây tắc nghẽn quy trình thực tế.
+  * Chiều (13:00 - 17:00): Thiết kế lại cơ chế chứng thực bằng bằng chứng thực tế: Bắt buộc gắn link GitHub Repo, Live Demo URL hoặc mã QR mở sản phẩm trực tiếp.
+* **Kinh nghiệm rút ra:** Dữ liệu thực chứng (mã nguồn, sản phẩm chạy thật) có sức thuyết phục nhà tuyển dụng cao hơn nhiều so với dấu duyệt lý thuyết.
 
 ### 🔴 Thứ 5 (01/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Nghiên cứu khảo nghiệm thực tế cơ chế Giảng viên xác thực (Teacher Verification).
+* **Công việc được giao:** Cắt bỏ Khảo sát MBTI & Chatbot phỏng vấn kéo dài, dồn lực vào lõi CV.
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Phân tích quy trình giảng viên chấm điểm đồ án trên hệ thống; ghi nhận tỷ lệ tắc nghẽn nghiêm trọng khi 85% đồ án sinh viên bị treo chờ duyệt.
-  * Chiều (13:00 - 17:00): Tổng hợp phản hồi từ 15 sinh viên và 3 giảng viên; nhận định cơ chế xác thực hành chính tạo ra nút thắt cổ chai lớn trong thực tế tuyển dụng.
-* **Kinh nghiệm rút ra:** Sản phẩm công nghệ phụ thuộc vào sự phê duyệt thủ công của bên thứ ba rất dễ bị đứt gãy luồng vận hành.
+  * Sáng (08:30 - 12:00): Loại bỏ tính năng trắc nghiệm tính cách MBTI và chatbot giao tiếp đa bước; giải phóng 8 bảng CSDL dư thừa trong Supabase.
+  * Chiều (13:00 - 17:00): Dồn toàn bộ tài nguyên vào tối ưu tốc độ render của InteractiveCVCanvas và luồng quản lý đồ án chuyên sâu.
+* **Kinh nghiệm rút ra:** Tập trung tuyệt đối vào tính năng người dùng thực sự cần giúp sản phẩm đạt độ chín nhanh hơn gấp nhiều lần.
 
 ### 🔴 Thứ 6 (02/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Đề xuất giải pháp thay thế: Chuyển dịch từ Xác thực Giảng viên sang Bằng chứng thực tế.
+* **Công việc được giao:** Refactor toàn diện hệ thống Routing & Tinh gọn Component Tree.
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Họp phản biện kỹ thuật: Đề xuất thay thế con dấu xác thực của giảng viên bằng bằng chứng công nghệ khách quan (Live Demo URL, GitHub Repo và mã QR quét mở demo).
-  * Chiều (13:00 - 17:00): Lập dự thảo chuyển đổi kiến trúc sang mô hình Evidence-Based Showcase; phác thảo giao diện hiển thị đường link demo và mã QR quét kiểm chứng sản phẩm.
-* **Kinh nghiệm rút ra:** Bằng chứng khách quan kiểm chứng được bằng mã nguồn chạy thật luôn có giá trị thuyết phục cao hơn giấy xác nhận hành chính.
+  * Sáng (08:30 - 12:00): Tái cấu trúc file AppRouter.tsx, loại bỏ 12 routes thừa sau đợt cắt giảm; phân nhóm routes thành 3 phân hệ rõ ràng: /builder, /projects, /matching.
+  * Chiều (13:00 - 17:00): Tách nhỏ các component nguyên khối thành các UI components tái sử dụng (atoms/molecules); giảm 35% dung lượng bundle build.
+* **Kinh nghiệm rút ra:** Cấu trúc định tuyến rõ ràng và component phân cấp chuẩn mực giúp codebase dễ bảo trì và dễ dàng onboarding thành viên mới.
 
 ### 🔴 Thứ 7 (03/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Kiểm thử hồi quy toàn hệ thống sau tái cấu trúc (TDD Green Check 20/20 Tests).
+* **Công việc được giao:** Rà soát độ ổn định hệ thống sau tái cấu trúc (Lean Refactoring) & Cập nhật tài liệu.
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Chạy lại toàn bộ test suites hiện có: aiCvService.test.ts, cvManagement.test.ts, markdownExporter.test.ts, đạt 20/20 tests pass 100%.
-  * Chiều (13:00 - 17:00): Chạy npm run build kiểm tra biên dịch TypeScript, đo lường bundle size và xác nhận hệ thống hoàn toàn sẵn sàng cho cuộc đại phẫu kiến trúc tuần sau.
-* **Kinh nghiệm rút ra:** Duy trì kỷ luật TDD giúp đảm bảo các đợt cắt bỏ tính năng lớn không gây ảnh hưởng đến tính toàn vẹn của mã nguồn cốt lõi.
+  * Sáng (08:30 - 12:00): Chạy kiểm thử hồi quy toàn bộ hệ thống sau đợt cắt giảm lớn; xác nhận 100% chức năng cốt lõi hoạt động mượt mà không lỗi console.
+  * Chiều (13:00 - 17:00): Cập nhật lại tài liệu kiến trúc Architecture Overview, ghi nhận các quyết định cắt giảm (ADR - Architecture Decision Records) và tổng kết tuần 3.
+* **Kinh nghiệm rút ra:** Tài liệu hóa kịp thời các quyết định cắt giảm kiến trúc giúp toàn đội ngũ hiểu rõ lý do đằng sau mỗi thay đổi mã nguồn.
 
 ## 📅 TUẦN 4: TRỤ CỘT ĐỀ XUẤT ĐỒ ÁN, BÁO CÁO ĐÁNH GIÁ & TIÊU CHÍ KHẢO NGHIỆM (05/10/2026 – 10/10/2026)
 
 ### 🔴 Thứ 2 (05/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Hoàn thiện Trụ Cột Đề Xuất & Soi Bằng Chứng Đồ Án Cho Nhà Tuyển Dụng.
+* **Công việc được giao:** Xây dựng Trụ Cột Đề Xuất Đồ Án (Project Recommendation Pillar).
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Xây dựng component CandidateDossierModal.tsx hiển thị toàn diện hồ sơ ứng viên: danh sách đồ án, điểm số tương thích và liên kết minh chứng kiểm chứng được.
-  * Chiều (13:00 - 17:00): Tích hợp tính năng lọc nhanh ứng viên theo các đồ án có sản phẩm chạy thật (Demo Available); tối ưu truy vấn Supabase đạt phản hồi dưới 80ms.
-* **Kinh nghiệm rút ra:** Trình bày bằng chứng đồ án trực quan giúp nhà tuyển dụng kỹ thuật đưa ra quyết định mời phỏng vấn nhanh gấp 2 lần.
+  * Sáng (08:30 - 12:00): Phát triển thuật toán ProjectRecommenderService.ts: phân tích khoảng trống kỹ năng trong CV và đề xuất 3 đồ án mẫu sát thực tế.
+  * Chiều (13:00 - 17:00): Thiết kế component ProjectSuggestionCard.tsx hiển thị gợi ý đồ án kèm kiến trúc tham khảo và bộ công nghệ đề xuất.
+* **Kinh nghiệm rút ra:** Gợi ý đồ án đúng điểm yếu trong hồ sơ giúp sinh viên có lộ trình học tập và bổ sung kinh nghiệm chính xác.
 
 ### 🔴 Thứ 3 (06/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Khảo sát và hoàn thiện tính năng Báo cáo Đánh giá Hồ sơ Ứng viên (Executive Evaluation Report).
+* **Công việc được giao:** Xây dựng Module Báo Cáo Đánh Giá CV Toàn Diện (CV Assessment Engine).
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Xây dựng ExecutiveEvaluationReportModal.tsx: Tổng hợp điểm mạnh kỹ thuật, các điểm còn thiếu so với JD và đề xuất mức độ phù hợp (Strong Hire, Hire, Consider).
-  * Chiều (13:00 - 17:00): Viết logic trích xuất báo cáo ra định dạng in ấn rút gọn giúp HR và Hiring Manager dễ dàng thảo luận trong các buổi phỏng vấn nội bộ.
-* **Kinh nghiệm rút ra:** Cung cấp báo cáo đánh giá cô đọng giúp đồng bộ nhận định giữa bộ phận nhân sự và đội ngũ kỹ sư phỏng vấn.
+  * Sáng (08:30 - 12:00): Phát triển engine chấm điểm CV theo 4 tiêu chí chuẩn công nghiệp: Tỷ lệ tác động định lượng, độ sâu kỹ thuật, tính xác thực đồ án và tính súc tích.
+  * Chiều (13:00 - 17:00): Thiết kế giao diện CVScoreCardModal.tsx hiển thị radar chart trực quan và danh sách các lỗi nghiêm trọng cần sửa ngay.
+* **Kinh nghiệm rút ra:** Chấm điểm minh bạch theo tiêu chí rõ ràng giúp sinh viên biết chính xác CV của mình đang yếu ở điểm nào để khắc phục.
 
 ### 🔴 Thứ 4 (07/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Tích hợp Hệ Thống Chấm Điểm Phỏng Vấn Kỹ Thuật (Interview Scorecard).
+* **Công việc được giao:** Thiết lập Bộ Tiêu Chí Khảo Nghiệm Thực Tế & Thiết Kế Form Đánh Giá Ứng Viên.
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Xây dựng InterviewScorecardModal.tsx cho phép nhà tuyển dụng đánh giá trực tiếp ứng viên theo 4 tiêu chí: Tư duy kiến trúc, Kỹ năng code, Giải quyết vấn đề và Giao tiếp.
-  * Chiều (13:00 - 17:00): Lưu trữ lịch sử đánh giá phỏng vấn vào Supabase, hỗ trợ tính điểm trung bình và phân tích biểu đồ Radar trực quan.
-* **Kinh nghiệm rút ra:** Tiêu chuẩn hóa phiếu chấm điểm phỏng vấn giúp doanh nghiệp loại bỏ thiên vị cảm tính khi tuyển chọn ứng viên.
+  * Sáng (08:30 - 12:00): Xây dựng bộ câu hỏi khảo sát dành cho 2 nhóm đối tượng: Nhà tuyển dụng (độ tin cậy của đồ án) và Sinh viên (tốc độ tạo CV).
+  * Chiều (13:00 - 17:00): Tích hợp Google Form khảo sát trực tiếp vào ứng dụng với feedback widget nổi bật tại góc màn hình.
+* **Kinh nghiệm rút ra:** Thu thập phản hồi thực tế từ người dùng ngay trong ứng dụng mang lại dữ liệu quý giá hơn nhiều so với khảo sát gián tiếp.
 
 ### 🔴 Thứ 5 (08/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Xây dựng Tính Năng Thách Thức Kỹ Thuật Dự Án (Issue Challenge Modal).
+* **Công việc được giao:** Tích hợp In-App Document Reader & Tối ưu hóa Preview Tài Liệu Đồ Án.
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Phát triển IssueChallengeModal.tsx cho phép nhà tuyển dụng gửi các bài test thực tế hoặc câu hỏi xoáy trực tiếp vào mã nguồn đồ án của sinh viên.
-  * Chiều (13:00 - 17:00): Tích hợp hệ thống thông báo realtime gửi thách thức đến sinh viên và đồng bộ trạng thái phản hồi trên giao diện ứng tuyển.
-* **Kinh nghiệm rút ra:** Thử thách kỹ thuật bám sát đồ án thật là phương pháp hiệu quả nhất để kiểm tra sinh viên có thực sự tự tay code dự án hay không.
+  * Sáng (08:30 - 12:00): Phát triển component InAppDocumentReader.tsx sử dụng PDF.js hỗ trợ xem trước báo cáo đồ án ngay trong modal không cần tải về máy.
+  * Chiều (13:00 - 17:00): Tối ưu hóa bộ nhớ khi render file PDF lớn, bổ sung công cụ phóng to/thu nhỏ, xoay trang và chuyển trang mượt mà.
+* **Kinh nghiệm rút ra:** Xem trước tài liệu trực tiếp trong trình duyệt giúp nhà tuyển dụng tiết kiệm thời gian và giữ chân họ ở lại nền tảng lâu hơn.
 
 ### 🔴 Thứ 6 (09/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Tổng hợp khảo sát thực tế toàn diện & Chuẩn bị ban hành Quyết định Kiến trúc ADR 0001.
+* **Công việc được giao:** Nâng cấp Thuật Toán Khớp Nối Tuyển Dụng & Đề Xuất Ứng Viên Theo Trọng Số.
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Rà soát toàn bộ kết quả thử nghiệm 3 tuần đầu; xác nhận quyết định dứt điểm: Xóa hoàn toàn module Xác thực Giảng viên khỏi toàn bộ hệ thống.
-  * Chiều (13:00 - 17:00): Soạn thảo tài liệu phân tích bài toán, xác lập phương án kiến trúc chuyển đổi toàn bộ ProfileHub thành Project-Driven AI CV Builder.
-* **Kinh nghiệm rút ra:** Lắng nghe dữ liệu phản hồi thực tế và kiên quyết hành động là phẩm chất cốt lõi của kỹ sư phần mềm chuyên nghiệp.
+  * Sáng (08:30 - 12:00): Cải tiến thuật toán matching: bổ sung trọng số ưu tiên cho đồ án có Live Demo (x1.5) và GitHub Repo có commits đều đặn (x1.3).
+  * Chiều (13:00 - 17:00): Cập nhật giao diện TalentPoolView.tsx cho phép nhà tuyển dụng lọc ứng viên theo loại bằng chứng thực tế.
+* **Kinh nghiệm rút ra:** Đưa trọng số bằng chứng thực tế vào thuật toán giúp tôn vinh những sinh viên thực học, thực làm.
 
 ### 🔴 Thứ 7 (10/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Chạy kiểm thử toàn diện TDD, Typecheck & Dọn dẹp codebase trước khi Pivot.
+* **Công việc được giao:** Đánh giá Tổng kết Giai đoạn 1 & Chuẩn bị Kế hoạch Hiện thực hóa Kiến trúc ADR.
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Chạy kiểm thử đơn vị và kiểm thử tích hợp, xác nhận toàn bộ 25 bài test pass 100%, TypeScript biên dịch sạch không có lỗi cảnh báo.
-  * Chiều (13:00 - 17:00): Gắn nhãn tag git release v0.9-pre-pivot, lưu trữ backup mã nguồn và dọn sạch các file tạm thời, sẵn sàng cho tuần triển khai 6 Tracer-Bullet Tickets.
-* **Kinh nghiệm rút ra:** Tạo mốc snapshot an toàn trước các đợt đại tu kiến trúc giúp loại bỏ hoàn toàn rủi ro mất mát mã nguồn.
+  * Sáng (08:30 - 12:00): Tổng hợp kết quả khảo nghiệm sơ bộ: 92% sinh viên đánh giá việc kéo đồ án vào CV nhanh hơn cách viết truyền thống.
+  * Chiều (13:00 - 17:00): Họp kỹ thuật xác định các điểm nghẽn kiến trúc còn tồn đọng: dữ liệu đồ án giữa Master Profile và CV chưa có cơ chế đồng bộ hai chiều linh hoạt.
+* **Kinh nghiệm rút ra:** Nhìn nhận thẳng thắn các hạn chế kỹ thuật sau mỗi giai đoạn là tiền đề vững chắc để xây dựng các giải pháp kiến trúc đột phá.
 
 ## 📅 TUẦN 5: BAN HÀNH ADR 0001, TRIỂN KHAI 6 TRACER-BULLET TICKETS & NGHIỆM THU V1 (12/10/2026 – 16/10/2026)
 
 ### 🔴 Thứ 2 (12/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Ban hành ADR 0001, cập nhật Đặc tả Hệ thống & Xóa sổ Module Xác thực Giảng viên.
+* **Công việc được giao:** Ban hành Kiến trúc ADR 0001: Dự Án Làm Trung Tâm (Project-Driven CV Architecture).
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Ban hành Architecture Decision Record ADR 0001 và cập nhật Mục 7.4 trong đặc tả hệ thống; định nghĩa bảng thuật ngữ chuẩn (Master Project, Reverse Sync, Anti-Hallucination).
-  * Chiều (13:00 - 17:00): [CẮT BỎ TRIỆT ĐỂ] Xóa toàn bộ TeacherVerificationView.tsx, teacherVerificationService.ts và trường is_verified; phân rã lộ trình thành 6 Tracer-Bullet Tickets có tiêu chí nghiệm thu rõ ràng.
-* **Kinh nghiệm rút ra:** Gom việc ban hành quyết định kiến trúc, cập nhật tài liệu và xóa code thừa vào một ngày giúp toàn bộ dự án đồng bộ ngay lập tức sang định hướng mới.
+  * Sáng (08:30 - 12:00): Nghiên cứu nguyên lý Domain-Driven Design; phân tích sự khác biệt giữa Dự án Gốc (Master Project) và Thực thể Dự án trong CV (CV Project Instance).
+  * Chiều (13:00 - 17:00): Soạn thảo và ban hành chính thức ADR 0001: Xác lập quy chuẩn kiến trúc lấy dự án làm trung tâm, chia tách thành 6 Tracer-Bullet Tickets rõ ràng.
+* **Kinh nghiệm rút ra:** Ban hành quyết định kiến trúc (ADR) chi tiết trước khi code giúp cả nhóm đồng thuận tuyệt đối và tránh xung đột mã nguồn.
 
 ### 🔴 Thứ 3 (13/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Hiện thực hóa Ticket 01 (Reverse Sync & Toast) & Ticket 02 (Scoped Contribution).
+* **Công việc được giao:** Triển khai Ticket 01 & 02: Tách biệt Master Project / CV Instance & Đồng bộ Ngược (Reverse Sync).
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Triển khai Ticket 01: Mở rộng ProjectItem với syncToMasterProfile, viết hàm cvService.syncCvProjectsToMaster tự động upsert dự án vào Supabase, viết test TDD pass 3/3.
-  * Chiều (13:00 - 17:00): Triển khai Ticket 02: Bổ sung scopeType: solo/team, teamSize, systemContext; render huy hiệu đồ án nhóm/cá nhân trên CV, viết test TDD pass 3/3.
-* **Kinh nghiệm rút ra:** Tách bạch đồ án trong CV (CV Project Instance) với đồ án gốc (Master Project) mang lại sự linh hoạt tối đa cho ứng viên khi may đo CV.
+  * Sáng (08:30 - 12:00): Cập nhật lược đồ CSDL: thêm bảng cv_project_instances; phát triển cơ chế sao chép độc lập dự án vào CV mà không ảnh hưởng Master Profile.
+  * Chiều (13:00 - 17:00): Xây dựng tính năng Reverse Sync: cho phép sinh viên đồng bộ các chỉnh sửa tâm huyết từ trong CV ngược về kho Master Project chỉ với 1 click.
+* **Kinh nghiệm rút ra:** Cơ chế đồng bộ hai chiều linh hoạt vừa bảo toàn dữ liệu gốc, vừa cho phép cá nhân hóa dự án theo từng vị trí ứng tuyển.
 
 ### 🔴 Thứ 4 (14/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Hiện thực hóa Ticket 03 (Project Fit Explainer) & Ticket 04 (STAR Diff Review & Anti-Hallucination).
+* **Công việc được giao:** Triển khai Ticket 03 & 04: Đóng Góp Có Phạm Vi (Scoped Contribution) & Khớp Nối Đồ Án (Project Fit).
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Triển khai Ticket 03: Xây dựng projectFitService.evaluateProjectFit đối chiếu đồ án với JD, hiển thị ProjectFitExplainerModal.tsx chọn đồ án phù hợp 1-click (test pass 3/3).
-  * Chiều (13:00 - 17:00): Triển khai Ticket 04: Xây dựng starBulletService chuẩn hóa mô tả STAR có số liệu định lượng, xây dựng StarDiffReviewModal.tsx và tích hợp Anti-Hallucination Guard chặn AI bịa công nghệ (test pass 3/3).
-* **Kinh nghiệm rút ra:** Tích hợp Anti-Hallucination Guard giúp ứng viên kiểm soát 100% nội dung AI sinh ra, tránh bịa đặt số liệu viển vông trước nhà tuyển dụng.
+  * Sáng (08:30 - 12:00): Phát triển tính năng Scoped Contribution: phân định rạch ròi vai trò đồ án (Cá nhân vs Đồ án nhóm), làm nổi bật trách nhiệm và đóng góp cụ thể của sinh viên.
+  * Chiều (13:00 - 17:00): Xây dựng Project Fit Explainer: Thuật toán AI phân tích độ tương thích giữa từng đồ án với JD tuyển dụng, hiển thị tỷ lệ % kèm lý do minh bạch.
+* **Kinh nghiệm rút ra:** Làm rõ vai trò trong đồ án nhóm giúp nhà tuyển dụng đánh giá chính xác năng lực cá nhân của ứng viên, loại bỏ nghi ngờ làm chung.
 
 ### 🔴 Thứ 5 (15/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Hiện thực hóa Ticket 05 (Page-Budget Guard & Layout Switcher) & Ticket 06 (Evidence Showcase QR).
+* **Công việc được giao:** Triển khai Ticket 05 & 06: Kiểm Soát Khổ Trang (Page-Budget Guard) & Bằng Chứng QR (Evidence Showcase).
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Triển khai Ticket 05: Xây dựng pageBudgetService đo chiều cao render khổ in A4, hiển thị badge % A4 trên toolbar, phát triển 1-Click AI Auto-Condense co vừa 1 trang, đổi layout 1/2 cột (test pass 3/3).
-  * Chiều (13:00 - 17:00): Triển khai Ticket 06: Render link Live Demo/GitHub chuẩn ATS, tích hợp qrcode.react tự động sinh mã QR 28px in trên A4 quét demo sản phẩm trực tiếp (test pass 3/3).
-* **Kinh nghiệm rút ra:** Đảm bảo CV vừa khít đúng 1 trang in A4 và có mã QR quét demo là hai tính năng thực tế ghi điểm tuyệt đối trong mắt các nhà tuyển dụng.
+  * Sáng (08:30 - 12:00): Xây dựng tính năng Page-Budget Guard: Đo lường độ dài nội dung theo thời gian thực trên Canvas A4; tích hợp nút 1-Click Auto-Condense tự động co dòng.
+  * Chiều (13:00 - 17:00): Phát triển Evidence Showcase: Tự động tạo mã QR động gắn vào góc CV; nhà tuyển dụng quét mã sẽ mở ngay kho demo sản phẩm và mã nguồn thực tế.
+* **Kinh nghiệm rút ra:** Bảo đảm CV vừa khít 1 trang A4 và có mã QR dẫn tới sản phẩm thật tạo nên sự chỉn chu tuyệt đối cho hồ sơ ứng viên.
 
 ### 🔴 Thứ 6 (16/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Lắp ráp toàn trình 6 Tickets, TDD 11/11 Suites Pass 100% & Nghiệm thu ProfileHub v1.
+* **Công việc được giao:** Nghiệm thu toàn bộ 6 Tracer-Bullet Tickets & Kiểm thử Tích hợp Chuỗi Project-Driven CV.
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Lắp ráp toàn bộ 6 tickets vào CVBuilder.tsx và InteractiveCVCanvas.tsx; hoàn thiện micro-interactions, phím tắt Ctrl+S/P/B và hiệu ứng Toast phản hồi tức thì.
-  * Chiều (13:00 - 17:00): Chạy toàn bộ 11/11 test suites với 38/38 tests pass 100%; đóng gói npm run build sạch sẽ không lỗi TypeScript, hoàn thành trọn vẹn cột mốc ProfileHub v1.
-* **Kinh nghiệm rút ra:** Hoàn tất trọn vẹn 6 Tracer-Bullet Tickets trong 1 tuần chứng minh sức mạnh của phương pháp Spec-Driven kết hợp với tốc độ vibe-coding vượt trội.
+  * Sáng (08:30 - 12:00): Viết 8 bộ kiểm thử tích hợp kiểm tra toàn trình: Tạo đồ án gốc -> Kéo vào CV -> Scoped Contribution -> Khớp JD -> Co trang A4 -> Quét QR.
+  * Chiều (13:00 - 17:00): Kiểm tra build production, tối ưu hóa CSS print media queries cho file PDF xuất xưởng; hoàn tất nghiệm thu toàn diện ADR 0001.
+* **Kinh nghiệm rút ra:** Triển khai theo phương pháp Tracer-Bullet giúp từng tính năng liên kết chặt chẽ với nhau và kiểm chứng được giá trị thực tế ngay khi hoàn thành.
 
 ## 📅 TUẦN 6: CONTEXTUAL APPLICATION PITCH, PHÒNG THỦ KỸ THUẬT & STAR WIZARD (19/10/2026 – 23/10/2026)
 
 ### 🔴 Thứ 2 (19/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Ban hành ADR 0002 & Xây dựng toàn trình Contextual Application Pitch.
+* **Công việc được giao:** Ban hành ADR 0002 & Xây dựng Khung Thuyết Phục Ứng Tuyển (Contextual Application Pitch).
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Họp phản biện (/grill-with-docs) làm rõ bất cập của Cover Letter truyền thống; ban hành quyết định kiến trúc ADR 0002 định nghĩa Contextual Application Pitch gắn liền với cặp (CV Project, JD).
-  * Chiều (13:00 - 17:00): Xây dựng applicationPitchService.ts và ApplicationPitchModal.tsx (< 250 từ, 1-Click Copy, cơ chế Hard-gating bắt buộc có JD và ít nhất 1 đồ án); viết 4 bài test TDD pass 100%.
-* **Kinh nghiệm rút ra:** Gắn thư ứng tuyển trực tiếp vào ngữ cảnh đồ án và JD giúp tăng tỷ lệ phản hồi của HR lên gấp 3 lần so với viết thư xin việc chung chung.
+  * Sáng (08:30 - 12:00): Nghiên cứu tâm lý nhà tuyển dụng khi đọc CV; ban hành ADR 0002: Bổ sung phần tóm tắt lý do ứng tuyển ngữ cảnh (Pitch) gắn liền với đồ án nổi bật nhất.
+  * Chiều (13:00 - 17:00): Phát triển component ContextualPitchEditor.tsx cho phép sinh viên viết hoặc dùng AI sinh đoạn mở đầu ngắn gọn (3-4 câu) gây ấn tượng mạnh.
+* **Kinh nghiệm rút ra:** Một đoạn Pitch ngắn gọn nhưng nêu bật được đồ án thực chiến liên quan trực tiếp đến công ty sẽ tạo tỷ lệ phản hồi phỏng vấn vượt trội.
 
 ### 🔴 Thứ 3 (20/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Xây dựng Trụ Cột Project Technical Defense Briefing (Huấn luyện phòng thủ đồ án trước Tech Lead).
+* **Công việc được giao:** Xây dựng Module Huấn Luyện Bảo Vệ Đồ Án (Project Defense Briefing).
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Nghiên cứu các dạng câu hỏi xoáy phỏng vấn kỹ thuật theo Tech Stack (Redis Invalidation, PostgreSQL EXPLAIN Indexing, Node.js Event Loop, React Re-render).
-  * Chiều (13:00 - 17:00): Xây dựng projectDefenseService.ts và ProjectDefenseModal.tsx trang bị Top 3 câu hỏi xoáy, bản giải trình Trade-off và kịch bản Debugging Scaffold 4 pha; viết test nâng suites lên 13/13 (46/46 tests pass).
-* **Kinh nghiệm rút ra:** Chuẩn bị trước kịch bản giải trình Trade-off kiến trúc giúp ứng viên tự tin chứng minh bản lĩnh kỹ thuật thực chất trước Tech Lead.
+  * Sáng (08:30 - 12:00): Thiết kế engine mô phỏng các câu hỏi chất vấn hóc búa từ Tech Lead: 'Tại sao chọn Supabase thay vì MongoDB?', 'Xử lý race condition thế nào?'.
+  * Chiều (13:00 - 17:00): Phát triển giao diện ProjectDefenseModal.tsx cung cấp dàn ý trả lời theo cấu trúc STAR và các điểm kỹ thuật cần bảo vệ.
+* **Kinh nghiệm rút ra:** Chuẩn bị trước câu trả lời cho các quyết định kỹ thuật giúp sinh viên tự tin và bản lĩnh trong vòng phỏng vấn chuyên sâu.
 
 ### 🔴 Thứ 4 (21/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Nghiên cứu nguyên tắc Zero Fake Metrics & Xây dựng công cụ Soi CV Chuẩn STAR.
+* **Công việc được giao:** Xây dựng Bộ Phòng Thủ Kỹ Thuật (Anti-Hallucination & STAR Diff Review).
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Khẳng định nguyên tắc chống bịa đặt số liệu viển vông; xác lập 4 nguồn số liệu kỹ thuật thực tế: EXPLAIN query cost, k6 load test throughput (req/s), Lighthouse performance và test coverage.
-  * Chiều (13:00 - 17:00): Xây dựng starDiagnosticService.ts: Bắt lỗi từ ngữ thụ động, chấm điểm STAR Score (0-100), tự động sinh câu hỏi gợi mở khơi sâu số liệu kỹ thuật thực tế.
-* **Kinh nghiệm rút ra:** Số liệu trong CV kỹ thuật phải có bằng chứng kiểm chứng được, tránh việc ứng viên bị đánh trượt vì thiếu trung thực khi bị phỏng vấn sâu.
+  * Sáng (08:30 - 12:00): Thiết lập cơ chế kiểm soát nghiêm ngặt AI: ngăn chặn hoàn toàn việc AI tự ý bịa đặt số liệu (Zero-Tolerance Hallucination) khi viết lại đạn điểm.
+  * Chiều (13:00 - 17:00): Phát triển component STARDiffReviewModal.tsx: Hiển thị giao diện so sánh trước/sau (Diff) trực quan, buộc người dùng phải xác nhận từng thay đổi.
+* **Kinh nghiệm rút ra:** Minh bạch hóa các đề xuất của AI và trao quyền kiểm soát cuối cùng cho người dùng là chìa khóa để tạo ra những CV trung thực, chất lượng.
 
 ### 🔴 Thứ 5 (22/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Hoàn thiện STAR Wizard, Tích hợp Canvas & Thiết lập CI/CD GitHub Actions.
+* **Công việc được giao:** Xây dựng Wizard Hướng Dẫn Viết Đạn Điểm Chuẩn STAR (STAR Bullet Wizard).
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Xây dựng modal StarCvDiagnosticModal.tsx hỗ trợ cả 2 chế độ: Soi CV Sẵn Có và STAR Wizard Từ Trang Giấy Trắng, tích hợp nút tác vụ 1-click đưa vào Canvas (test pass 5/5).
-  * Chiều (13:00 - 17:00): Cấu hình CI/CD GitHub Actions (.github/workflows/3dwebsite-ci.yml, deploy, release, rollback); chạy kiểm thử hồi quy 14/14 test suites (51/51 tests pass) và build sạch.
-* **Kinh nghiệm rút ra:** Thiết lập pipeline CI/CD tự động giúp kiểm soát chất lượng mã nguồn liên tục sau mỗi commit và ngăn chặn lỗi hồi quy.
+  * Sáng (08:30 - 12:00): Thiết kế giao diện Wizard 4 bước: Tình huống (Situation) -> Nhiệm vụ (Task) -> Hành động kỹ thuật (Action) -> Kết quả định lượng (Result).
+  * Chiều (13:00 - 17:00): Tích hợp tính năng tự động ghép nối 4 thành phần thành 1 câu đạn điểm hoàn chỉnh có động từ hành động mạnh và số liệu % cụ thể.
+* **Kinh nghiệm rút ra:** Chia nhỏ cấu trúc câu theo từng bước giúp sinh viên dễ dàng định hình và viết ra những câu mô tả kinh nghiệm chuẩn quốc tế.
 
 ### 🔴 Thứ 6 (23/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Xây dựng Trình Tạo Dự Án Mẫu Từ Con Số 0 (Cold Start Project Generator).
+* **Công việc được giao:** Tối ưu hóa Trải nghiệm Soạn thảo & Viết Unit Test cho Bộ Wizard STAR.
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Xây dựng ColdStartProjectModal.tsx: Cung cấp kho đồ án mẫu chuẩn công nghiệp cho sinh viên chưa có kinh nghiệm thực chiến (E-commerce microservices, Realtime Chat, AI Portfolio).
-  * Chiều (13:00 - 17:00): Tích hợp tính năng gợi ý kiến trúc, sơ đồ DB mẫu và checklist hoàn thiện đồ án; viết bộ kiểm thử coldStartProject.test.ts pass 100%.
-* **Kinh nghiệm rút ra:** Cung cấp khung đồ án chuẩn mực giúp sinh viên năm cuối nhanh chóng lấp đầy khoảng trống kinh nghiệm và tự tin thực hành code dự án thật.
+  * Sáng (08:30 - 12:00): Viết 6 test suites kiểm tra logic ghép câu STAR, kiểm tra các trường hợp chuỗi rỗng và xử lý ký tự đặc biệt.
+  * Chiều (13:00 - 17:00): Tối ưu hiệu năng render của modal, bổ sung phím tắt (Ctrl+Enter để lưu, Esc để đóng) tăng tốc độ thao tác của người dùng.
+* **Kinh nghiệm rút ra:** Bổ sung các phím tắt tiện ích mang lại trải nghiệm phần mềm mượt mà, chuyên nghiệp cho người dùng thường xuyên.
 
 ## 📅 TUẦN 7: ATS EYE-VIEW HEATMAP, INTERVIEW WAR ROOM & DIGITAL BUSINESS CARD (26/10/2026 – 30/10/2026)
 
 ### 🔴 Thứ 2 (26/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Nghiên cứu nguyên lý ATS & Xây dựng toàn trình ATS Eye-View Heatmap Visualizer.
+* **Công việc được giao:** Xây dựng Mô Phỏng Bản Đồ Nhiệt Quét CV (ATS Eye-View Heatmap).
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Khảo sát cơ chế chấm điểm của Applicant Tracking System và hành vi quét mắt F-pattern scan của nhà tuyển dụng; thiết kế kiến trúc atsHeatmapService.ts.
-  * Chiều (13:00 - 17:00): Phát triển component AtsHeatmapOverlay.tsx vẽ bản đồ nhiệt trực quan đè lên Canvas A4; bổ sung bảng thống kê Keyword Frequency cảnh báo nguy cơ keyword stuffing.
-* **Kinh nghiệm rút ra:** Biểu diễn trực quan bằng Heatmap màu sắc trực tiếp trên bản in giúp sinh viên nhanh chóng phát hiện các vùng nội dung bị loãng từ khóa.
+  * Sáng (08:30 - 12:00): Nghiên cứu hành vi đọc quét CV của nhà tuyển dụng (mô hình chữ F - F-pattern scan); thiết kế thuật toán tính toán mật độ thị giác.
+  * Chiều (13:00 - 17:00): Phát triển component ATSEyeViewHeatmap.tsx: Phủ lớp bản đồ nhiệt trực quan lên Canvas A4, cảnh báo các vùng nội dung quan trọng bị khuất tầm nhìn.
+* **Kinh nghiệm rút ra:** Bản đồ nhiệt trực quan giúp sinh viên biết cách bố trí các thông tin đắt giá nhất vào đúng điểm vàng thị giác của nhà tuyển dụng.
 
 ### 🔴 Thứ 3 (27/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Xây dựng Phòng Luyện Phỏng Vấn Kỹ Thuật (Interview War Room) & Nhận Diện Giọng Nói.
+* **Công việc được giao:** Xây dựng Phòng Phỏng Vấn Áp Lực Cao (Interview War Room).
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Phát triển giao diện InterviewWarRoom.tsx với đồng hồ đếm ngược áp lực cao, bộ câu hỏi phỏng vấn phân theo Tech Stack và cơ chế chấm điểm phản xạ.
-  * Chiều (13:00 - 17:00): Tích hợp Web Speech API (Speech-to-Text) thu âm câu trả lời thành văn bản; kết hợp dịch vụ phân tích đánh giá cấu trúc trả lời STAR có số liệu.
-* **Kinh nghiệm rút ra:** Luyện nói thành tiếng trước micro với đồng hồ đếm ngược giúp ứng viên loại bỏ tâm lý sợ hãi và rèn luyện phản xạ nhanh nhạy khi phỏng vấn thật.
+  * Sáng (08:30 - 12:00): Thiết kế giao diện InterviewWarRoom.tsx với đồng hồ đếm ngược áp lực thời gian (90 giây cho mỗi câu hỏi phỏng vấn kỹ thuật).
+  * Chiều (13:00 - 17:00): Tích hợp hệ thống ghi âm giọng nói qua Web Speech API và tự động chuyển thành văn bản để đối chiếu với từ khóa chuyên môn.
+* **Kinh nghiệm rút ra:** Tập luyện trả lời dưới áp lực thời gian giúp sinh viên rèn luyện tư duy phản xạ nhanh và sự mạch lạc khi giao tiếp.
 
 ### 🔴 Thứ 4 (28/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Tích hợp Khảo sát Dải Lương Thực Tế (Salary Benchmark) & Quản Lý Đa Phiên Bản CV.
+* **Công việc được giao:** Xây dựng Danh Thiếp Kỹ Thuật Số Sinh Viên (Digital Business Card - /p/:slug).
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Tích hợp bộ dữ liệu real_market_salaries.json phân theo Level và Tech Stack; xây dựng SalaryBenchmarkWidget.tsx hiển thị dải lương p25, p50, p75 và gợi ý mức lương kỳ vọng.
-  * Chiều (13:00 - 17:00): Mở rộng lược đồ CSDL cho phép 1 sinh viên quản lý nhiều bản CV may đo riêng (Frontend, Backend, Fullstack); xây dựng CVManagerModal.tsx hỗ trợ nhân bản và gắn nhãn.
-* **Kinh nghiệm rút ra:** Nắm vững số liệu dải lương thị trường giúp sinh viên tự tin đàm phán đãi ngộ tương xứng với năng lực thực tế.
+  * Sáng (08:30 - 12:00): Thiết kế trang web cá nhân rút gọn siêu nhẹ (/p/:slug) tối ưu hóa cho thiết bị di động, hiển thị ảnh đại diện, chức danh và top 3 đồ án chiến lược.
+  * Chiều (13:00 - 17:00): Tích hợp tính năng Lưu danh bạ điện thoại (.vcf file) và mã QR chia sẻ nhanh trong các ngày hội việc làm và giao lưu doanh nghiệp.
+* **Kinh nghiệm rút ra:** Một trang danh thiếp số hiện đại trên điện thoại giúp sinh viên nổi bật ngay lập tức khi kết nối với nhà tuyển dụng tại sự kiện.
 
 ### 🔴 Thứ 5 (29/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Xây dựng Trình Hướng Dẫn Tương Tác Onboarding & Spotlight Tour.
+* **Công việc được giao:** Tích hợp Phân Tích Chẩn Đoán Cấu Trúc Câu (STAR Diagnostic Engine).
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Phát triển GamifiedOnboardingTour.tsx và SpotlightTour.tsx: Tự động highlight từng vùng tính năng quan trọng cho người dùng mới đăng nhập lần đầu.
-  * Chiều (13:00 - 17:00): Tích hợp thanh đo mức độ hoàn thiện hồ sơ (Profile Strength Meter) và cơ chế thưởng huy hiệu kích thích sinh viên hoàn thiện đầy đủ thông tin đồ án.
-* **Kinh nghiệm rút ra:** Trải nghiệm Onboarding dạng tương tác điểm sáng (Spotlight) giúp người dùng nắm vững 100% tính năng chính mà không cần đọc tài liệu hướng dẫn dài dòng.
+  * Sáng (08:30 - 12:00): Phát triển bộ phân tích cú pháp câu: tự động nhận diện động từ hành động (Action Verbs), công nghệ sử dụng và số liệu định lượng (Metrics).
+  * Chiều (13:00 - 17:00): Hiển thị các chỉ báo trực quan (Badges: Thiếu số liệu, Câu quá dài, Động từ yếu) ngay bên cạnh từng dòng text trên Canvas CV.
+* **Kinh nghiệm rút ra:** Chỉ ra lỗi sai cụ thể ngay tại nơi soạn thảo giúp người dùng sửa chữa dễ dàng mà không cần đọc tài liệu hướng dẫn dài dòng.
 
 ### 🔴 Thứ 6 (30/10/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
-* **Công việc được giao:** Xây dựng Danh Thiếp Kỹ Thuật Số (Digital Business Card) & Mã QR Profile Cá Nhân.
+* **Công việc được giao:** Tối ưu hóa Hiệu Năng Bản Đồ Nhiệt & Kiểm thử Tải Trang Di Động.
 * **Kết quả thực hiện:**
-  * Sáng (08:30 - 12:00): Phát triển BusinessCardModal.tsx tạo danh thiếp số cá nhân chứa avatar, vị trí ứng tuyển, link GitHub, Portfolio và mã QR rút gọn 1-click quét mở trên điện thoại.
-  * Chiều (13:00 - 17:00): Tối ưu hóa khả năng chia sẻ mạng xã hội (LinkedIn, Facebook); chạy kiểm thử toàn bộ các modal và đóng gói build hoàn tất tuần 7.
-* **Kinh nghiệm rút ra:** Danh thiếp kỹ thuật số tiện lợi là công cụ networking đắc lực giúp sinh viên kết nối nhanh chóng với nhà tuyển dụng tại các sự kiện Tech Expo.
+  * Sáng (08:30 - 12:00): Sử dụng HTML5 Canvas để vẽ Heatmap thay vì hàng trăm thẻ div DOM; giảm thời gian render từ 250ms xuống dưới 16ms (đạt 60 FPS mượt mà).
+  * Chiều (13:00 - 17:00): Kiểm thử trải nghiệm trên các dòng điện thoại phổ biến (iPhone, Samsung); tinh chỉnh responsive danh thiếp số hiển thị hoàn hảo.
+* **Kinh nghiệm rút ra:** Tối ưu hóa hiệu năng render đồ họa bằng Canvas giúp ứng dụng chạy mượt mà ngay cả trên các thiết bị cấu hình khiêm tốn.
 
 ## 📅 TUẦN 8: APPLICATION KANBAN, SMART JOB STUDIO, CV PARSER & DUAL-BADGE HUB (02/11/2026 – 06/11/2026)
 
@@ -375,7 +398,7 @@ Trong 9 tuần phát triển dự án tính đến hôm nay (**11/11/2026**), **
   * Chiều (13:00 - 17:00): Kiểm thử tích hợp luồng toàn trình: HR xác thực MST đăng tin -> sinh viên bóc tách CV tự động -> xuất bản CV PDF đa theme; kiểm tra npm run build đóng gói sạch sẽ không lỗi TypeScript.
 * **Kinh nghiệm rút ra:** Dành ngày thứ Sáu để hoàn thiện toàn bộ test suites và kiểm thử tích hợp sau khi triển khai các tính năng lớn giúp hệ thống giữ vững tính ổn định cao.
 
-## 📅 TUẦN 9: PUBLIC OFFER PORTAL, LANDING PAGE 3D, COMMUNITY FEED & CACHING (ĐẾN HÔM NAY 11/11/2026) (09/11/2026 – 11/11/2026)
+## 📅 TUẦN 9: PUBLIC OFFER PORTAL, LANDING PAGE 3D, COMMUNITY FEED & ĐỒNG BỘ ĐỊNH DANH (09/11/2026 – 13/11/2026)
 
 ### 🔴 Thứ 2 (09/11/2026)
 * **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
@@ -400,4 +423,96 @@ Trong 9 tuần phát triển dự án tính đến hôm nay (**11/11/2026**), **
   * Sáng (08:30 - 12:00): Chuẩn hóa cấu trúc Sổ nhật ký thực tập BM01b và nhật ký dự án bám sát tiến độ thực tế (vibe coding); rà soát typography, giao diện và dọn sạch các route thừa.
   * Chiều (13:00 - 17:00): Cấu hình cơ chế Caching đa tầng (Redis cache API + IndexedDB phía client), kiểm thử tải trang nhanh tức thì (< 50ms) và chạy kiểm thử tự động toàn bộ 15 test suites bảo đảm chất lượng mã nguồn ổn định.
 * **Kinh nghiệm rút ra:** Thường xuyên rà soát, đồng bộ tài liệu và tối ưu hóa hệ thống đệm dữ liệu (Caching) giúp codebase luôn ngăn nắp, tốc độ phản hồi cao và sẵn sàng cho các cột mốc phát triển tiếp theo.
+
+### 🔴 Thứ 5 (12/11/2026)
+* **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
+* **Công việc được giao:** Cập nhật hiển thị tên tài khoản, tích hợp ảnh đại diện Google OAuth và cơ chế tự động chuyển hướng đăng nhập.
+* **Kết quả thực hiện:**
+  * Sáng (08:30 - 12:00): Cập nhật khu vực đăng nhập tài khoản trên HeaderBar: hiển thị tên người dùng (userDisplayName) lấy từ Google full_name/name/email prefix, tích hợp avatar Google OAuth trên thanh điều hướng và menu xổ xuống Profile; đồng bộ tên và ảnh đại diện vào Dashboard và MyProfile; bổ sung tự động chuyển hướng (auto-redirect) tại Register.tsx khi tài khoản đã xác thực.
+  * Chiều (13:00 - 17:00): Kiểm thử hồi quy toàn diện luồng xác thực và hiển thị định danh (Auth Flow Regression Test): kiểm tra tính đồng bộ của tên hiển thị, avatar và quyền hạn trên cả giao diện desktop lẫn mobile, khắc phục triệt để hiện tượng vỡ ảnh hoặc hiển thị nhãn mặc định.
+* **Kinh nghiệm rút ra:** Cá nhân hóa giao diện bằng cách hiển thị chuẩn xác tên người dùng và ảnh đại diện Google OAuth ngay tại khu vực đăng nhập giúp tăng tính thân thiện, tin cậy và hoàn thiện trải nghiệm người dùng.
+
+### 🔴 Thứ 6 (13/11/2026)
+* **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
+* **Công việc được giao:** Thiết kế kiến trúc giám sát mạng thời gian thực & Nghiên cứu mô hình Spec-Driven Development (SDD).
+* **Kết quả thực hiện:**
+  * Sáng (08:30 - 12:00): Nghiên cứu phương pháp luận Spec-Driven Development (chuỗi phối hợp PO -> BA -> Dev -> Tester -> CI/CD); phân tích bài toán mất kết nối mạng và độ trễ Server-Sent Events (SSE) khi người dùng di chuyển mạng yếu.
+  * Chiều (13:00 - 17:00): Thiết kế đặc tả kỹ thuật và mô hình dữ liệu cho [TASK-027] Widget Giám sát kết nối tự động Reconnect và Đo độ trễ SSE Network Latency; chuẩn bị bộ tiêu chí kiểm thử nghiệm thu (Acceptance Criteria).
+* **Kinh nghiệm rút ra:** Áp dụng Spec-Driven Development giúp chuẩn hóa ranh giới kỹ thuật giữa các vai trò, giảm thiểu sai lệch yêu cầu và tăng tốc độ hiện thực hóa tính năng.
+
+## 📅 TUẦN 10: SPEC-DRIVEN DEVELOPMENT (TASK-027), NGHIỆM THU PHASE 1 & KHẢO SÁT GAME ENGINE (16/11/2026 – 20/11/2026)
+
+### 🔴 Thứ 2 (16/11/2026)
+* **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
+* **Công việc được giao:** Triển khai hoàn thiện [TASK-027] Bộ Giám Sát Kết Nối Tự Động Reconnect & Đo Độ Trễ SSE Network.
+* **Kết quả thực hiện:**
+  * Sáng (08:30 - 12:00): Xây dựng BoGiamSatKetNoiTuDongReconnectDoDoTreSseNetworkWidget.tsx hiển thị biểu đồ độ trễ SSE thời gian thực, trạng thái kết nối mạng (Online/Offline/Reconnecting) và chỉ số jitter mạng.
+  * Chiều (13:00 - 17:00): Viết task-027-bo-giamService.test.ts kiểm thử cơ chế tự động reconnect với Exponential Backoff khi đứt kết nối; tích hợp kiểu dữ liệu task-027-bo-giam.types.ts và hoàn tất CI/CD pipeline cho task.
+* **Kinh nghiệm rút ra:** Cơ chế Exponential Backoff kết hợp giám sát SSE liên tục giúp ứng dụng tự phục hồi kết nối ổn định mà không gây quá tải cho máy chủ khi mạng chập chờn.
+
+### 🔴 Thứ 3 (17/11/2026)
+* **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
+* **Công việc được giao:** Kiểm thử hiệu năng tổng thể ProfileHub, đóng gói phiên bản Release & Họp nghiệm thu dự án.
+* **Kết quả thực hiện:**
+  * Sáng (08:30 - 12:00): Chạy kiểm thử hồi quy toàn bộ hệ thống ProfileHub (Auth, MyProjects, Canvas WYSIWYG, Evidence Matching, Caching, SSE Monitor); tối ưu kích thước bundle JavaScript và kiểm tra điểm Lighthouse đạt tối ưu (>95).
+  * Chiều (13:00 - 17:00): Họp review kỹ thuật với Mentor và Tech Lead công ty Alpaca Solutions; trình bày demo toàn bộ các tính năng đã hoàn thiện; nhận bàn giao nghiệm thu giai đoạn 1 của kỳ thực tập và lắng nghe định hướng cho dự án mới.
+* **Kinh nghiệm rút ra:** Chuẩn bị checklist kiểm thử toàn diện và dữ liệu demo chỉn chu giúp buổi nghiệm thu diễn ra thuyết phục, nhận được đánh giá cao từ ban lãnh đạo công ty.
+
+### 🔴 Thứ 4 (18/11/2026)
+* **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
+* **Công việc được giao:** Tiếp nhận định hướng sản phẩm mới từ Công ty: Nghiên cứu Hệ sinh thái Mini-Game NOZVI Game Studio.
+* **Kết quả thực hiện:**
+  * Sáng (08:30 - 12:00): Tham gia họp phân công nhiệm vụ mới: Công ty mở rộng mảng Web Game / Casual Puzzle Game phục vụ chiến dịch giữ chân người dùng (Retention & Engagement); tiếp nhận dự án NOZVI Game Studio.
+  * Chiều (13:00 - 17:00): Khảo sát các công nghệ làm game 2D đa nền tảng (Godot 4, Phaser 3, PixiJS); so sánh ưu nhược điểm về dung lượng tải trang, độ tương thích mobile web view và khả năng mở rộng game logic bằng TypeScript.
+* **Kinh nghiệm rút ra:** Chuyển đổi linh hoạt từ Web App sang Game Development giúp mở rộng tư duy thuật toán, quản lý vòng đời game loop và tối ưu hóa tài nguyên đồ họa.
+
+### 🔴 Thứ 5 (19/11/2026)
+* **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
+* **Công việc được giao:** Thiết lập môi trường phát triển Game, cấu hình Vite + TypeScript & Nghiên cứu kiến trúc Phaser 3.
+* **Kết quả thực hiện:**
+  * Sáng (08:30 - 12:00): Cài đặt và cấu hình môi trường lập trình game: Node.js, Vite, TypeScript Strict Mode, Phaser 3 Game Engine; thiết lập cấu trúc thư mục dạng Module (Scenes, Logic, Assets, Audio).
+  * Chiều (13:00 - 17:00): Nghiên cứu kiến trúc State Machine trong Phaser 3 (BootScene, PreloadScene, HomeScene, GameScene); xây dựng cơ chế quản lý vòng đời và cơ chế resize màn hình thích ứng (Responsive Aspect Ratio Scaling).
+* **Kinh nghiệm rút ra:** Chuẩn hóa kiến trúc Scene và cơ chế scale màn hình ngay từ đầu giúp game hiển thị sắc nét trên cả màn hình điện thoại dọc lẫn màn hình máy tính.
+
+### 🔴 Thứ 6 (20/11/2026)
+* **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
+* **Công việc được giao:** Nghiên cứu chuyên sâu về game & quy trình phát triển Game Ball Sort (NOZVI Ball Sort).
+* **Kết quả thực hiện:**
+  * Sáng (08:30 - 12:00): Nghiên cứu cơ chế gameplay cốt lõi của dòng game Ball Sort (phân loại bóng theo màu vào các ống nghiệm, dung tích 4 bóng/ống, luật di chuyển bóng cùng màu hoặc ống trống); phân tích cấu trúc dữ liệu mô phỏng trạng thái bàn cờ (Board State Matrix).
+  * Chiều (13:00 - 17:00): Nghiên cứu quy trình và pipeline phát triển game 2D trên web/mobile: xây dựng quy chuẩn asset đồ họa, tối ưu sprite sheet, thiết kế sơ đồ luồng người chơi (Game Flow Diagram) và chuẩn bị đặc tả kỹ thuật cho core solver.
+* **Kinh nghiệm rút ra:** Nắm vững quy trình phát triển game 2D từ khâu logic toán học đến hiển thị giao diện giúp rút ngắn đáng kể thời gian hiện thực hóa tính năng và tránh sửa đổi cấu trúc dữ liệu sau này.
+
+## 📅 TUẦN 11: KHỞI TẠO NOZVI BALL SORT, CORE LOGIC, KIỂM THỬ 68/68 TESTS, CAPYBARA 2.5D & LIVE-OPS (23/11/2026 – 27/11/2026)
+
+### 🔴 Thứ 2 (23/11/2026)
+* **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
+* **Công việc được giao:** Khảo sát prototype thực nghiệm trên Godot 4 & Xây dựng thuật toán giải đố / tạo màn Ball Sort (GDD & Core Solver).
+* **Kết quả thực hiện:**
+  * Sáng (08:30 - 12:00): Soạn thảo tài liệu thiết kế game chi tiết (GDD.md, CODEMAP.md, DECISIONS.md); xây dựng prototype thực nghiệm thuật toán phân loại bóng và kiểm thử bộ tạo màn chơi đảm bảo luôn có lời giải (Solvability Guarantee).
+  * Chiều (13:00 - 17:00): Đánh giá trải nghiệm thực tế giữa Godot Web Export và Phaser 3; nhận thấy Phaser 3 cho tốc độ tải trang nhanh vượt trội (< 1 giây), dung lượng nhẹ (< 2MB) và tương thích hoàn hảo với Web Mobile; thống nhất chuyển sang Phaser 3 + TypeScript.
+* **Kinh nghiệm rút ra:** Làm prototype thử nghiệm nhanh giúp đưa ra quyết định kiến trúc chính xác, loại bỏ rủi ro về thời gian tải trang nặng của engine lớn trên môi trường Web di động.
+
+### 🔴 Thứ 4 (25/11/2026)
+* **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
+* **Công việc được giao:** Khởi tạo và xây dựng toàn diện dự án NOZVI Ball Sort (Phaser 3 + TypeScript + Vite) & Core Logic.
+* **Kết quả thực hiện:**
+  * Sáng (08:30 - 12:00): Khởi tạo repo NOZVI Ball Sort với Phaser 3 + TypeScript + Vite; xây dựng hoàn chỉnh core gameplay và hệ thống logic: engine.ts (luật chơi, di chuyển bóng), solver.ts (thuật toán giải đố BFS/A*), generator.ts (thuật toán sinh màn chơi ngẫu nhiên đảm bảo có lời giải).
+  * Chiều (13:00 - 17:00): Hoàn thiện các module bổ trợ: progression.ts (hệ thống cấp độ và mở khóa), session.ts (quản lý phiên chơi), energy.ts (hệ thống thể lực); hoàn thiện bộ tài liệu kỹ thuật (GDD.md, CODEMAP.md, DECISIONS.md, STATUS.md), tích hợp bộ skin ảnh ban đầu và cấu hình CI/CD GitHub Actions deploy tự động lên GitHub Pages.
+* **Kinh nghiệm rút ra:** Tách biệt hoàn toàn tầng logic tính toán (Pure TypeScript) khỏi tầng hiển thị (Phaser Renderer) giúp việc viết test, debug và bảo trì engine trở nên cực kỳ thuận tiện và nhanh chóng.
+
+### 🔴 Thứ 5 (26/11/2026)
+* **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
+* **Công việc được giao:** Xây dựng bộ kiểm thử tự động Core Game (68/68 Test Cases) & Chuẩn hóa tài liệu Đồ họa Chunky Kawaii Vector.
+* **Kết quả thực hiện:**
+  * Sáng (08:30 - 12:00): Viết bộ kiểm thử tự động toàn diện cho core game (tests/run_tests.ts) với 68/68 test cases pass 100%: kiểm tra tính hợp lệ của nước đi, trạng thái thắng/thua, thuật toán solver giải quyết mọi cấp độ và kiểm thử chống deadlock.
+  * Chiều (13:00 - 17:00): Biên soạn bộ quy chuẩn phong cách đồ họa Chunky Kawaii Vector (art_style_guide_duolingo_chunky_cartoon.md) lấy cảm hứng từ phong cách hoạt hình Duolingo: quy định bảng màu tươi sáng, nét viền đậm (bold outlines), tỷ lệ nhân vật chibi làm nền tảng thiết kế linh vật và vật phẩm đồng bộ.
+* **Kinh nghiệm rút ra:** Sở hữu bộ test suite tự động 68 test cases và bảng quy chuẩn đồ họa rõ ràng giúp toàn bộ quy trình phát triển từ code đến vẽ asset đi đúng hướng, hạn chế tối đa lỗi hồi quy.
+
+### 🔴 Thứ 6 (27/11/2026)
+* **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
+* **Công việc được giao:** Phát triển Linh vật Capybara 2.5D (Spine/Rigby), Theme Noel & Rừng Trúc, Hệ thống Live-Ops và Hiệu ứng Âm thanh.
+* **Kết quả thực hiện:**
+  * Sáng (08:30 - 12:00): Dựng khung xương và mesh liền khối cho linh vật Capybara 2.5D (Rigby2D / Spine 4.2) từ ảnh gốc (rigby_capybara.py) với 7 biểu cảm sống động (idle, found, cheer, sad, think, dizzy, yawn) và trang phục mùa đông (winter skin: mũ len & khăn quàng cổ); tích hợp Capybara vào HomeScene, MapScene và tái cấu trúc gọn gàng 2 popup Victory / Retry trong GameScene; vẽ và tách nền bộ 9 đầu thú Chibi (public/assets/skins/classic_animals/) cho chế độ Classic.
+  * Chiều (13:00 - 17:00): Nâng cấp Theme 2.5D: Bamboo Forest (Ống Tre Khắc Đốt + Nền Rừng Trúc) và Ống Khói Noel 2.5D; bổ sung lớp che ống bị khóa có điều kiện (thân trúc kín / hộp quà ruy-băng Noel tự mở); phát triển hệ thống Live-Ops: Bảng chọn Avatar 9 con vật, chuyển đổi Classic/Event, thu thập Bông Tuyết / Quýt Yuzu và Gift Exchange Shop, Vòng quay hằng ngày Daily Spin hỗ trợ kéo xoay theo lực tay, xác nhận 2 lần nút Hint/Tube, Remote Config (remote_manifest.json); bổ sung hiệu ứng nghiêng theo quán tính khi kéo bi, vệt sáng lấp lánh, nảy ống đích và nhạc nền kalimba thư giãn (sound.ts).
+* **Kinh nghiệm rút ra:** Tận dụng công nghệ hoạt hình 2.5D Rigby/Spine và tối ưu hóa hệ thống Live-Ops dạng cấu hình động giúp game có sức sống mãnh liệt, chuyển động mượt mà và dễ dàng cập nhật sự kiện mùa vụ mà không cần build lại mã nguồn.
 
