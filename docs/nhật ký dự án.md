@@ -9,12 +9,12 @@
 * **Dự án thực hiện:**
   1. **ProfileHub Platform:** Hệ thống Quản lý Hồ sơ & Tạo CV Định hướng Dự án bằng AI.
   2. **NOZVI Ball Sort:** Dự án Game Giải đố Thư giãn Đa Nền tảng 2.5D (Phaser 3 + TypeScript + Vite + Rigby2D/Spine).
-* **Thời gian ghi nhật ký:** 18/09/2026 – 27/11/2026 (Bắt đầu từ 18/09/2026 đến hôm nay 27/11/2026; 4 tuần đầu có Thứ Bảy; từ tuần 5 chỉ làm Thứ Hai đến Thứ Sáu; Thứ Ba 24/11/2026 nghỉ phép theo quy định)
+* **Thời gian ghi nhật ký:** 18/09/2026 – 01/12/2026 (Bắt đầu từ 18/09/2026 đến hôm nay 01/12/2026; 4 tuần đầu có Thứ Bảy; từ tuần 5 chỉ làm Thứ Hai đến Thứ Sáu; Thứ Ba 24/11/2026 nghỉ phép theo quy định)
 
 ---
 
 ## 📌 TÓM TẮT ĐỊNH HƯỚNG CHIẾN LƯỢC & BƯỚC NGOẶT KIẾN TRÚC (PIVOT)
-Trong 11 tuần phát triển tính đến hôm nay (**27/11/2026**), quá trình thực tập tại Alpaca Solutions đã đạt được những cột mốc bứt phá với tốc độ phát triển cao (Vibe Coding):
+Trong 11 tuần phát triển tính đến hôm nay (**01/12/2026**), quá trình thực tập tại Alpaca Solutions đã đạt được những cột mốc bứt phá với tốc độ phát triển cao (Vibe Coding):
 
 ### GIAI ĐOẠN 1: DỰ ÁN PROFILEHUB (TUẦN 1 – TUẦN 10)
 1. **Khởi tạo và xây dựng nền tảng (Tuần 1 – Tuần 2):**
@@ -44,7 +44,7 @@ Trong 11 tuần phát triển tính đến hôm nay (**27/11/2026**), quá trìn
 
 ---
 
-### GIAI ĐOẠN 2: DỰ ÁN NOZVI BALL SORT (TUẦN 10 – TUẦN 11 ĐẾN HÔM NAY 27/11/2026)
+### GIAI ĐOẠN 2: DỰ ÁN NOZVI BALL SORT (TUẦN 10 – TUẦN 12 ĐẾN HÔM NAY 01/12/2026)
 1. **Nghiên cứu Game Engine & Pipeline phát triển Game 2D (Cuối Tuần 10):**
    - Tiếp nhận phân công dự án mới NOZVI Game Studio nhằm mở rộng các tính năng tương tác người dùng (Engagement & Retention).
    - Khảo sát các công nghệ game 2D (Godot, Phaser 3, PixiJS); phân tích cơ chế game loop, scene lifecycle và asset loading.
@@ -58,6 +58,12 @@ Trong 11 tuần phát triển tính đến hôm nay (**27/11/2026**), quá trìn
    - **Linh vật Capybara 2.5D:** Dựng khung xương và mesh liền khối bằng Rigby2D / Spine 4.2 (`rigby_capybara.py`) với 7 biểu cảm sống động (`idle`, `found`, `cheer`, `sad`, `think`, `dizzy`, `yawn`) và trang phục mùa đông (`winter` skin: mũ len & khăn quàng cổ liền mạch); tích hợp tương tác vào `HomeScene`, `MapScene`, `Victory/Retry popups`.
    - **Đồ họa & Theme 2.5D:** Bộ 9 đầu thú Chibi cho chế độ Classic; nâng cấp Theme Bamboo Forest (Ống Tre Khắc Đốt 2.5D + Nền Rừng Trúc) và Ống Khói Noel 2.5D; bổ sung lớp che ống bị khóa có điều kiện (thân trúc kín / hộp quà Noel).
    - **Hệ thống Live-Ops & Hiệu ứng:** Avatar 9 thú Chibi, cơ chế chuyển đổi Classic/Event, hệ thống thu thập Bông Tuyết / Quýt Yuzu, Cửa hàng đổi quà Gift Exchange Shop, Vòng quay hằng ngày Daily Spin tương tác kéo tay theo quán tính, xác nhận 2 lần nút trợ năng Hint/Tube, Remote Config (`remote_manifest.json`) tự động mở sự kiện lúc 00:00; hiệu ứng vệt sáng lấp lánh, nảy ống đích khi thả bóng và nhạc nền kalimba thư giãn (`sound.ts`).
+4. **Hoàn thiện Gameplay Solver, Capybara Noel 2D, Hệ thống Đống lửa Chuỗi thắng & Android APK (Tuần 12 — Đến hôm nay 01/12/2026):**
+   - **Gameplay, Solver & Hint Engine:** Loại bỏ Soft Deadlock giữa chừng, chỉ bật Level Failed khi thực sự hết nước (`no_moves`), bổ sung `findSolvableUndoSteps()`, nâng cấp `Solver.findHint()` (8000 nodes / 180ms) hiển thị viền sáng và mũi tên gợi ý, phóng to nút Auto-Finish (`360×72`) và thêm nút Retry 2 chạm.
+   - **Giao diện Tối giản, Capybara Noel 2D & Mobile Adaptive:** Thiết kế Capybara Noel 2D (sprite sheet 16 frames), Logo App Icon & HTML Splash Screen đồng bộ `BootScene`; tối ưu `layout.ts` hỗ trợ `safe-area-inset-*`, Footer `696×128` và Responsive cho điện thoại màn hình dài.
+   - **Global Debug Hub & Research Benchmark:** Tách biệt Debug Hub 4 tab với nút FAB kéo thả bám cạnh màn hình, FPS Overlay, chuyển đổi linh vật và xuất dữ liệu benchmark CSV/JSON (`research.ts`).
+   - **Hệ thống Đống lửa Chuỗi thắng (`streak.ts` & `CampfireFlame`):** 5 cấp độ ngọn lửa cạnh Capybara, cơ chế Cứu chuỗi bằng Xu, hiệu ứng âm thanh `playFlameIgnite()` / `playFlameLevelUp()`.
+   - **Kiểm thử & Đóng gói Android:** Quét bảng kiểm tra 500 màn (`LEVEL_CHECKS.md` — **2.456/2.456 tổ hợp pass**), mở rộng bộ test tự động đạt **350/350 passed** (`tsc --noEmit` 0 lỗi, `npm run build` pass) và build thành công `app-debug.apk` qua Capacitor.
    - Quá trình thực tập tiếp tục diễn ra theo kế hoạch (Phiếu theo dõi tiến độ đến hết tháng 12/2026).
 
 ---
@@ -515,4 +521,22 @@ Trong 11 tuần phát triển tính đến hôm nay (**27/11/2026**), quá trìn
   * Sáng (08:30 - 12:00): Dựng khung xương và mesh liền khối cho linh vật Capybara 2.5D (Rigby2D / Spine 4.2) từ ảnh gốc (rigby_capybara.py) với 7 biểu cảm sống động (idle, found, cheer, sad, think, dizzy, yawn) và trang phục mùa đông (winter skin: mũ len & khăn quàng cổ); tích hợp Capybara vào HomeScene, MapScene và tái cấu trúc gọn gàng 2 popup Victory / Retry trong GameScene; vẽ và tách nền bộ 9 đầu thú Chibi (public/assets/skins/classic_animals/) cho chế độ Classic.
   * Chiều (13:00 - 17:00): Nâng cấp Theme 2.5D: Bamboo Forest (Ống Tre Khắc Đốt + Nền Rừng Trúc) và Ống Khói Noel 2.5D; bổ sung lớp che ống bị khóa có điều kiện (thân trúc kín / hộp quà ruy-băng Noel tự mở); phát triển hệ thống Live-Ops: Bảng chọn Avatar 9 con vật, chuyển đổi Classic/Event, thu thập Bông Tuyết / Quýt Yuzu và Gift Exchange Shop, Vòng quay hằng ngày Daily Spin hỗ trợ kéo xoay theo lực tay, xác nhận 2 lần nút Hint/Tube, Remote Config (remote_manifest.json); bổ sung hiệu ứng nghiêng theo quán tính khi kéo bi, vệt sáng lấp lánh, nảy ống đích và nhạc nền kalimba thư giãn (sound.ts).
 * **Kinh nghiệm rút ra:** Tận dụng công nghệ hoạt hình 2.5D Rigby/Spine và tối ưu hóa hệ thống Live-Ops dạng cấu hình động giúp game có sức sống mãnh liệt, chuyển động mượt mà và dễ dàng cập nhật sự kiện mùa vụ mà không cần build lại mã nguồn.
+
+## 📅 TUẦN 12: RESPONSIVE MOBILE, HINT ENGINE, CAPYBARA NOEL 2D, ĐỐNG LỬA STREAK & ANDROID APK (ĐẾN HÔM NAY 01/12/2026) (30/11/2026 – 01/12/2026)
+
+### 🔴 Thứ 2 (30/11/2026)
+* **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
+* **Công việc được giao:** Sửa lỗi sinh màn chơi, Tích hợp Admin Level Checker, Responsive Mobile & Cấu hình Capacitor Android APK.
+* **Kết quả thực hiện:**
+  * Sáng (08:30 - 12:00): Khắc phục lỗi kẹp khóa trong bộ sinh màn chơi (generator.ts); xây dựng công cụ Admin Level Checker hỗ trợ kiểm tra nhanh các màn chơi và cấu hình nền tảng Capacitor để đóng gói ứng dụng Android APK cho NOZVI Ball Sort.
+  * Chiều (13:00 - 17:00): Tối ưu hóa hiển thị Responsive Autoscale và bố cục toàn chiều cao thích ứng (Adaptive Full-Height Viewport Layout) cho các dòng điện thoại màn hình dài; tăng kích thước chữ (+3px), icon và vùng chạm (hitbox) trên mobile; nâng âm lượng BGM và bổ sung rung phản hồi khi hoàn thành ống bóng.
+* **Kinh nghiệm rút ra:** Tối ưu trải nghiệm trên Mobile WebView và Android APK đòi hỏi kiểm soát chặt chẽ tỷ lệ màn hình dài, kích thước vùng chạm ngón tay và phản hồi xúc giác (haptics) để mang lại cảm giác chơi tự nhiên.
+
+### 🔴 Thứ 3 (01/12/2026)
+* **Thời gian:** 08:30 – 17:00 (Sáng: 08:30 - 12:00 | Chiều: 13:00 - 17:00)
+* **Công việc được giao:** Nâng cấp Solver/Hint, Capybara Noel 2D, Global Debug Hub, Hệ thống Đống lửa Chuỗi thắng & Build Android APK.
+* **Kết quả thực hiện:**
+  * Sáng (08:30 - 12:00): Chính xác hóa trạng thái Fail/Retry (bỏ Soft Deadlock giữa chừng, thêm findSolvableUndoSteps, nút Retry 2 chạm và phóng to Auto-Finish 360x72); nâng cấp Hint Engine (Solver.findHint 8000 nodes/180ms, viền sáng và mũi tên gợi ý); thiết kế Capybara Noel 2D (sprite sheet 16 frames), Logo App Icon, HTML Splash Screen đồng bộ BootScene, tinh giản Home/Map và chuẩn hóa Footer (696x128) theo safe-area-inset; tách Global Debug Hub 4 tab (FAB kéo thả bám cạnh, FPS Overlay, Research Benchmark).
+  * Chiều (13:00 - 17:00): Cân bằng đường cong độ khó (consecutive_fails, Generator.paramsForLevel); xây dựng Hệ thống giữ chuỗi thắng & Đống lửa sưởi ấm Capybara (streak.ts 5 cấp độ lửa, CampfireFlame, cơ chế Cứu chuỗi bằng Xu, âm thanh playFlameIgnite/LevelUp); hoàn thiện bộ chẩn đoán 500 màn (LEVEL_CHECKS.md quét 2.456 tổ hợp pass 100%), rà soát ghi nhận bug.md, mở rộng tests/run_tests.ts đạt 350 passed / 0 failed (tsc 0 errors, build pass); generate 26 asset PNG và build thành công Android Debug APK (app-debug.apk).
+* **Kinh nghiệm rút ra:** Kết hợp bộ kiểm thử tự động quy mô lớn (350 unit tests và 2.456 tổ hợp kiểm tra màn chơi) cùng Global Debug Hub trực quan giúp phát hiện sớm lỗi logic, cân bằng độ khó khoa học và đảm bảo bản build Android APK ổn định.
 
