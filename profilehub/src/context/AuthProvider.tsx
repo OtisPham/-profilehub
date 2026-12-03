@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode, useCallback } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode, useCallback, useMemo } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
 import { supabase } from '../services/supabase';
 import type { UserRole } from '../types/database';
@@ -68,15 +68,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         // Cơ chế tự phục hồi (Self-healing Provisioning) nếu bảng public.users chưa có bản ghi
         const targetRole: UserRole = (metadataRole as UserRole) || 'student';
         setUserRole(targetRole);
-        const userToProvision = currentUser || user;
-        if (userToProvision && !userId.startsWith('demo_')) {
-          provisionOAuthUserProfile(userToProvision, targetRole).catch(e => console.warn('[AuthProvider] Auto-provisioning fallback error:', e));
+        if (currentUser && !userId.startsWith('demo_')) {
+          provisionOAuthUserProfile(currentUser, targetRole).catch(e => console.warn('[AuthProvider] Auto-provisioning fallback error:', e));
         }
       }
     } catch {
       setUserRole((metadataRole as UserRole) || 'student');
     }
-  }, [user]);
+  }, []);
 
   const refreshUserRole = useCallback(async () => {
     if (user?.id) {
@@ -85,43 +84,75 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, [user, fetchUserRole]);
 
   useEffect(() => {
+    let mounted = true;
+
+    const applyDemoFallback = () => {
+      if (!mounted) return;
+      const demoRole = (localStorage.getItem('profilehub_demo_role') as UserRole) || 'student';
+      const expectedId = demoRole === 'recruiter' ? 'demo_recruiter_alpaca' : 'demo_student_22114919';
+      setUser(prev => (prev?.id === expectedId ? prev : createDemoUser(demoRole)));
+      setUserRole(prev => (prev === demoRole ? prev : demoRole));
+      setLoading(false);
+    };
+
     supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!mounted) return;
       setSession(session);
       const currentUser = session?.user ?? null;
       if (!currentUser && typeof window !== 'undefined' && localStorage.getItem('profilehub_demo_mode') === 'true') {
-        const demoRole = (localStorage.getItem('profilehub_demo_role') as UserRole) || 'student';
-        setUser(createDemoUser(demoRole));
-        setUserRole(demoRole);
-        setLoading(false);
+        applyDemoFallback();
         return;
       }
-      setUser(currentUser);
+      setUser(prev => {
+        if (!currentUser) return null;
+        if (prev && prev.id === currentUser.id && prev.email === currentUser.email && prev.updated_at === currentUser.updated_at) {
+          return prev;
+        }
+        return currentUser;
+      });
       if (currentUser) {
-        fetchUserRole(currentUser.id, currentUser.user_metadata?.role, currentUser).finally(() => setLoading(false));
+        fetchUserRole(currentUser.id, currentUser.user_metadata?.role, currentUser).finally(() => {
+          if (mounted) setLoading(false);
+        });
       } else {
         setLoading(false);
       }
+    }).catch(() => {
+      if (mounted) setLoading(false);
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!mounted) return;
       setSession(session);
       const currentUser = session?.user ?? null;
       if (!currentUser && typeof window !== 'undefined' && localStorage.getItem('profilehub_demo_mode') === 'true') {
-        const demoRole = (localStorage.getItem('profilehub_demo_role') as UserRole) || 'student';
-        setUser(createDemoUser(demoRole));
-        setUserRole(demoRole);
-        setLoading(false);
+        applyDemoFallback();
         return;
       }
-      setUser(currentUser);
+      setUser(prev => {
+        if (!currentUser) return null;
+        if (prev && prev.id === currentUser.id && prev.email === currentUser.email && prev.updated_at === currentUser.updated_at) {
+          return prev;
+        }
+        return currentUser;
+      });
       if (currentUser) {
-        fetchUserRole(currentUser.id, currentUser.user_metadata?.role, currentUser).finally(() => setLoading(false));
+        // Tránh gọi supabase.from() đồng bộ bên trong onAuthStateChange để không bị deadlock navigator.locks giữa các tab
+        setTimeout(() => {
+          if (!mounted) return;
+          fetchUserRole(currentUser.id, currentUser.user_metadata?.role, currentUser).finally(() => {
+            if (mounted) setLoading(false);
+          });
+        }, 0);
       } else {
         setLoading(false);
       }
     });
 
-    return () => subscription.unsubscribe();
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
   }, [fetchUserRole]);
 
   // Lắng nghe thay đổi vai trò demo tức thì
@@ -130,9 +161,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (typeof window === 'undefined') return;
       const demoRole = localStorage.getItem('profilehub_demo_role') as UserRole;
       if (demoRole === 'recruiter' || demoRole === 'student') {
-        setUserRole(demoRole);
+        setUserRole(prev => (prev === demoRole ? prev : demoRole));
         if (localStorage.getItem('profilehub_demo_mode') === 'true' && !session?.user) {
-          setUser(createDemoUser(demoRole));
+          const expectedId = demoRole === 'recruiter' ? 'demo_recruiter_alpaca' : 'demo_student_22114919';
+          setUser(prev => (prev?.id === expectedId ? prev : createDemoUser(demoRole)));
         }
       }
     };
@@ -140,8 +172,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return () => window.removeEventListener('storage', handleStorageChange);
   }, [session]);
 
+  const contextValue = useMemo(
+    () => ({ session, user, userRole, loading, refreshUserRole }),
+    [session, user, userRole, loading, refreshUserRole]
+  );
+
   return (
-    <AuthContext.Provider value={{ session, user, userRole, loading, refreshUserRole }}>
+    <AuthContext.Provider value={contextValue}>
       {loading ? (
         <div style={{ textAlign: 'center', marginTop: '20vh', fontFamily: 'Inter, sans-serif' }}>
           <h2>⏳ Đang kết nối hệ thống PROFILEHUB...</h2>

@@ -162,18 +162,10 @@ export default function HeaderBar() {
                     ProfileHub
                   </span>
 
-                  {/* Dual-State Badge */}
-                  {!isAuthenticated ? (
+                  {/* Version Badge (chỉ hiển thị v1.0 khi chưa đăng nhập) */}
+                  {!isAuthenticated && (
                     <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/80">
                       v1.0
-                    </span>
-                  ) : (
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
-                      userRole === 'recruiter' 
-                        ? 'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border-blue-200/70 dark:border-blue-800/80' 
-                        : 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border-indigo-200/70 dark:border-indigo-800/80'
-                    }`}>
-                      {userRole === 'recruiter' ? '🏢 Nhà Tuyển Dụng' : '🎓 Ứng Viên'}
                     </span>
                   )}
                 </div>
@@ -184,8 +176,8 @@ export default function HeaderBar() {
             </Link>
           </div>
 
-          {/* 2. Khu vực Giữa: Navigation Bar 2 Trạng Thái (updateui.md Section 2.1 & 2.2) */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+          {/* 2. Khu vực Giữa: Navigation Bar (chỉ bung ngang từ lg >= 1024px để iPad Mini không bị bóp dọc) */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
             {navLinks.map((link) => {
               const isAnchor = link.path.startsWith('/#');
               const isActive = !isAnchor && (
@@ -198,7 +190,7 @@ export default function HeaderBar() {
                   key={link.path}
                   to={link.path}
                   onClick={(e) => handleAnchorClick(e, link.path)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
                     isActive
                       ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 shadow-2xs font-bold'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800/70'
@@ -212,32 +204,22 @@ export default function HeaderBar() {
 
           {/* 3. Khu vực Phải: Quick Actions 2 Trạng Thái (updateui.md Section 2.1 & 2.2) */}
           <div className="flex items-center gap-2 sm:gap-3">
-            
-            {/* Liên kết nhanh Dòng Tin Cộng Đồng */}
-            <Link
-              to="/feed"
-              className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all border border-slate-200/60 dark:border-slate-700/60"
-            >
-              <Users className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-              <span>Cộng Đồng</span>
-            </Link>
-
-            {/* Công Tắc Gạt Sáng / Tối luôn sẵn sàng */}
-            <ThemeToggleSwitch size="md" className="hidden sm:inline-flex" />
+            {/* Công Tắc Gạt Sáng / Tối gọn nhẹ trên Header */}
+            <ThemeToggleSwitch size="md" showSolarBadge={false} className="hidden sm:inline-flex" />
 
             {/* TRẠNG THÁI 1: CHƯA ĐĂNG NHẬP (PUBLIC LANDING HEADER) */}
             {!isAuthenticated ? (
               <div className="hidden sm:flex items-center gap-2">
                 <Link
                   to="/login"
-                  className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition-colors"
+                  className="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition-colors"
                 >
                   Đăng Nhập
                 </Link>
 
                 <Link
                   to="/register"
-                  className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 hover:shadow-indigo-500/30 transition-all active:scale-95"
+                  className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs whitespace-nowrap shrink-0 shadow-md shadow-indigo-500/20 hover:shadow-indigo-500/30 transition-all active:scale-95"
                 >
                   Đăng Ký Miễn Phí
                 </Link>
@@ -249,7 +231,7 @@ export default function HeaderBar() {
                 {userRole === 'recruiter' ? (
                   <Link
                     to="/recruiter/jobs"
-                    className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-blue-700 via-indigo-600 to-blue-600 hover:from-blue-800 hover:to-indigo-700 text-white font-bold text-xs shadow-xs hover:shadow-md transition-all active:scale-95 cursor-pointer"
+                    className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-blue-700 via-indigo-600 to-blue-600 hover:from-blue-800 hover:to-indigo-700 text-white font-bold text-xs whitespace-nowrap shrink-0 shadow-xs hover:shadow-md transition-all active:scale-95 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>+ Đăng Tin Tuyển</span>
@@ -258,7 +240,7 @@ export default function HeaderBar() {
                   <button
                     type="button"
                     onClick={() => setIsCreateCvModalOpen(true)}
-                    className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs shadow-xs hover:shadow-md transition-all active:scale-95 cursor-pointer"
+                    className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs whitespace-nowrap shrink-0 shadow-xs hover:shadow-md transition-all active:scale-95 cursor-pointer"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-blue-200 animate-spin-slow" />
                     <span>Tạo CV Mới</span>
@@ -270,19 +252,19 @@ export default function HeaderBar() {
                   <button
                     type="button"
                     onClick={() => setNotificationsOpen(prev => !prev)}
-                    className="relative p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition cursor-pointer"
+                    className="relative w-9 h-9 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition cursor-pointer"
                     title="Thông báo lịch phỏng vấn"
                     aria-label="Thông báo lịch phỏng vấn"
                   >
                     <Bell className="w-4 h-4" />
                     {pendingNotificationCount > 0 && (
-                      <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-rose-500 rounded-full ring-2 ring-white animate-pulse" />
+                      <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-rose-500 rounded-full ring-2 ring-white dark:ring-slate-900 animate-pulse" />
                     )}
                   </button>
 
                   {/* Popover Lịch Phỏng Vấn */}
                   {notificationsOpen && (
-                    <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-[#111728] rounded-2xl shadow-xl dark:shadow-[0_12px_40px_rgba(0,0,0,0.7)] border border-slate-200/80 dark:border-slate-700/80 p-3 z-50 animate-in fade-in duration-150">
+                    <div className="fixed inset-x-3 top-[4.25rem] sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80 max-w-[calc(100vw-1.5rem)] bg-white dark:bg-[#111728] rounded-2xl shadow-xl dark:shadow-[0_12px_40px_rgba(0,0,0,0.7)] border border-slate-200/80 dark:border-slate-700/80 p-3 z-50 animate-in fade-in duration-150">
                       <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
                         <span className="font-bold text-xs text-slate-800 dark:text-slate-100">Thông Báo Phỏng Vấn</span>
                         <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
@@ -464,6 +446,22 @@ export default function HeaderBar() {
                         ) : (
                           <>
                             <Link
+                              to="/feed"
+                              onClick={() => setProfileDropdownOpen(false)}
+                              className="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-2 transition"
+                            >
+                              <Users className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                              <span>🌐 Mạng Xã Hội Việc Làm</span>
+                            </Link>
+                            <Link
+                              to="/student/jobs"
+                              onClick={() => setProfileDropdownOpen(false)}
+                              className="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-2 transition"
+                            >
+                              <Briefcase className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                              <span>💼 Việc Làm & Ứng Tuyển IT</span>
+                            </Link>
+                            <Link
                               to="/my-profile"
                               onClick={() => setProfileDropdownOpen(false)}
                               className="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-2 transition"
@@ -483,6 +481,11 @@ export default function HeaderBar() {
                         )}
                       </div>
 
+                      {/* Cài đặt giao diện & Chế độ Mặt Trời tự động */}
+                      <div className="py-2 px-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <ThemeToggleSwitch size="sm" showLabel showSolarBadge />
+                      </div>
+
                       {/* Đăng xuất */}
                       <div className="pt-1 border-t border-slate-100 dark:border-slate-800">
                         <Link
@@ -500,11 +503,11 @@ export default function HeaderBar() {
               </>
             )}
 
-            {/* Nút Hamburger Mobile */}
+            {/* Nút Hamburger Mobile & Tablet (< 1024px) */}
             <button
               type="button"
               onClick={() => setMobileOpen(prev => !prev)}
-              className="md:hidden p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition"
+              className="lg:hidden p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition"
               aria-label="Menu"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -512,9 +515,9 @@ export default function HeaderBar() {
           </div>
         </div>
 
-        {/* 4. Mobile Drawer Navigation (Hỗ trợ 2 trạng thái) */}
+        {/* 4. Mobile & Tablet Drawer Navigation */}
         {mobileOpen && (
-          <div className="md:hidden bg-white dark:bg-[#0c101c] border-b border-slate-200 dark:border-slate-800 px-4 py-3 space-y-2.5 shadow-lg animate-in slide-in-from-top-2 duration-150">
+          <div className="lg:hidden bg-white dark:bg-[#0c101c] border-b border-slate-200 dark:border-slate-800 px-4 py-3 space-y-2.5 shadow-lg animate-in slide-in-from-top-2 duration-150">
             {/* Chuyển đổi theme trên mobile */}
             <div className="flex items-center justify-between py-2 px-1 border-b border-slate-100 dark:border-slate-800">
               <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Giao diện (Sáng / Tối):</span>
@@ -535,15 +538,6 @@ export default function HeaderBar() {
                 {link.label}
               </Link>
             ))}
-
-            <Link
-              to="/feed"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800"
-            >
-              <Users className="w-4 h-4" />
-              <span>Cộng Đồng Nghề Nghiệp & Việc Làm</span>
-            </Link>
 
             {/* Quick Actions Mobile */}
             {!isAuthenticated ? (

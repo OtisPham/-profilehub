@@ -246,7 +246,7 @@ ${skillsList}`;
   });
 
   return (
-    <div style={{ padding: '30px', maxWidth: '1200px', margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
+    <div className="w-full max-w-[1200px] mx-auto px-3 py-4 sm:px-6 sm:py-6 md:p-[30px] box-border">
       
       {/* Header Banner */}
       <div style={{
@@ -277,7 +277,7 @@ ${skillsList}`;
 
       {/* Tab Switcher & Privacy Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div className="flex items-center gap-2 p-1.5 bg-slate-100 dark:bg-slate-800/80 rounded-2xl w-fit border border-slate-200 dark:border-slate-700">
+        <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-100 dark:bg-slate-800/80 rounded-2xl w-fit max-w-full border border-slate-200 dark:border-slate-700">
         <button
           onClick={() => setActiveTab('jobs')}
           className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs transition-all ${

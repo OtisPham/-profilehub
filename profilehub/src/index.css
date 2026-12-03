@@ -24,6 +24,7 @@ html, body {
   padding: 0;
   width: 100%;
   min-height: 100dvh;
+  overflow-x: clip;
   background-color: #f8fafc;
   color: #0f172a;
   font-family: var(--sans);
@@ -44,6 +45,7 @@ html.dark ::selection {
 #root {
   width: 100%;
   min-height: 100dvh;
+  overflow-x: clip;
   margin: 0;
   padding: 0;
   display: flex;
@@ -361,5 +363,17 @@ html.dark select option,
 .dark select option {
   background-color: #161f36 !important;
   color: #f8fafc !important;
+}
+
+/* Tự động co giãn an toàn trên mọi kích thước màn hình */
+img, video, svg {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  .recharts-wrapper,
+  table {
+    max-width: 100%;
+  }
 }
 

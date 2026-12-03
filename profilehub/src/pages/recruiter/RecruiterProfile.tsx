@@ -189,95 +189,103 @@ export default function RecruiterProfile() {
     setLoading(true);
     setSuccessMsg(null);
 
-    const recruiterId = user?.id || 'default';
-    const localKey = `recruiter_profile_${recruiterId}`;
-    const rawLocal = localStorage.getItem(localKey);
-    const existing = rawLocal ? JSON.parse(rawLocal) : {};
+    try {
+      const recruiterId = user?.id || 'default';
+      const localKey = `recruiter_profile_${recruiterId}`;
+      let existing: Record<string, any> = {};
+      try {
+        const rawLocal = localStorage.getItem(localKey);
+        if (rawLocal) existing = JSON.parse(rawLocal);
+      } catch {
+        existing = {};
+      }
 
-    // Kiểm tra xem tên công ty hoặc MST có bị sửa đổi so với trạng thái đã verify không
-    const updated = taxVerificationService.handleCompanyInfoMutation(
-      recruiterId,
-      {
-        ...existing,
+      // Kiểm tra xem tên công ty hoặc MST có bị sửa đổi so với trạng thái đã verify không
+      const updated = taxVerificationService.handleCompanyInfoMutation(
+        recruiterId,
+        {
+          ...existing,
+          recruiterName,
+          companyName: existing.companyName || companyName,
+          industry,
+          companySize,
+          companyAddress,
+          website,
+          phone,
+          companyBio,
+          taxCode: existing.taxCode || taxCode,
+          isTaxVerified
+        },
+        companyName,
+        taxCode
+      );
+
+      if (!updated.isTaxVerified && isTaxVerified) {
+        setIsTaxVerified(false);
+        setTaxVerificationStatus('reverification_required');
+        setTaxVerificationTier('unverified');
+      }
+
+      const payload = {
+        id: user?.id,
+        recruiter_name: recruiterName,
+        company_name: companyName,
+        industry,
+        company_size: companySize,
+        company_address: companyAddress,
+        website,
+        phone,
+        company_bio: companyBio,
+        tax_code: taxCode,
+        is_tax_verified: updated.isTaxVerified,
+        tax_legal_name: taxLegalName,
+        tax_registered_address: taxRegisteredAddress,
+        tax_verification_status: updated.taxVerificationStatus,
+        tax_verification_tier: updated.taxVerificationTier,
+        tax_verified_at: taxVerifiedAt,
+        work_email: workEmail,
+        is_work_email_verified: isWorkEmailVerified,
+        updated_at: new Date().toISOString()
+      };
+
+      localStorage.setItem(localKey, JSON.stringify({
         recruiterName,
-        companyName: existing.companyName || companyName,
+        companyName,
         industry,
         companySize,
         companyAddress,
         website,
         phone,
         companyBio,
-        taxCode: existing.taxCode || taxCode,
-        isTaxVerified
-      },
-      companyName,
-      taxCode
-    );
+        taxCode,
+        isTaxVerified: updated.isTaxVerified,
+        taxLegalName,
+        taxRegisteredAddress,
+        taxVerificationStatus: updated.taxVerificationStatus,
+        taxVerificationTier: updated.taxVerificationTier,
+        taxVerifiedAt,
+        workEmail,
+        isWorkEmailVerified
+      }));
+      window.dispatchEvent(new Event('storage'));
 
-    if (!updated.isTaxVerified && isTaxVerified) {
-      setIsTaxVerified(false);
-      setTaxVerificationStatus('reverification_required');
-      setTaxVerificationTier('unverified');
-    }
-
-    const payload = {
-      id: user?.id,
-      recruiter_name: recruiterName,
-      company_name: companyName,
-      industry,
-      company_size: companySize,
-      company_address: companyAddress,
-      website,
-      phone,
-      company_bio: companyBio,
-      tax_code: taxCode,
-      is_tax_verified: updated.isTaxVerified,
-      tax_legal_name: taxLegalName,
-      tax_registered_address: taxRegisteredAddress,
-      tax_verification_status: updated.taxVerificationStatus,
-      tax_verification_tier: updated.taxVerificationTier,
-      tax_verified_at: taxVerifiedAt,
-      work_email: workEmail,
-      is_work_email_verified: isWorkEmailVerified,
-      updated_at: new Date().toISOString()
-    };
-
-    localStorage.setItem(localKey, JSON.stringify({
-      recruiterName,
-      companyName,
-      industry,
-      companySize,
-      companyAddress,
-      website,
-      phone,
-      companyBio,
-      taxCode,
-      isTaxVerified: updated.isTaxVerified,
-      taxLegalName,
-      taxRegisteredAddress,
-      taxVerificationStatus: updated.taxVerificationStatus,
-      taxVerificationTier: updated.taxVerificationTier,
-      taxVerifiedAt,
-      workEmail,
-      isWorkEmailVerified
-    }));
-    window.dispatchEvent(new Event('storage'));
-
-    try {
-      if (user?.id) {
-        await supabase.from('recruiter_profiles').upsert([payload]);
+      try {
+        if (user?.id && !user.id.startsWith('demo_')) {
+          await supabase.from('recruiter_profiles').upsert([payload]);
+        }
+      } catch (err) {
+        console.warn("DB Upsert error fallback to local:", err);
       }
-    } catch (err) {
-      console.warn("DB Upsert error fallback to local:", err);
-    }
 
-    setLoading(false);
-    setSuccessMsg('Đã lưu thông tin Doanh Nghiệp thành công!');
-    setTimeout(() => setSuccessMsg(null), 4000);
+      setSuccessMsg('Đã lưu thông tin Doanh Nghiệp thành công!');
+      setTimeout(() => setSuccessMsg(null), 4000);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div style={{ padding: '30px', maxWidth: '900px', margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
+    <div className="w-full max-w-[900px] mx-auto px-3 py-4 sm:px-6 sm:py-6 md:p-[30px] box-border">
       
       {/* Header Banner */}
       <div style={{ marginBottom: '25px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -332,7 +340,7 @@ export default function RecruiterProfile() {
           <Building2 size={18} /> 1. Thông Tin Thương Hiệu Doanh Nghiệp
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '20px', marginBottom: '20px' }}>
           <div>
             <label style={{ display: 'block', fontSize: '13px', fontWeight: 'bold', color: '#0f172a', marginBottom: '6px' }}>Tên Thương Hiệu Công Ty *</label>
             <input
@@ -443,7 +451,7 @@ export default function RecruiterProfile() {
         </div>
 
         {/* Section 3: Quy mô & Lĩnh vực */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '20px', marginBottom: '20px' }}>
           <div>
             <label style={{ display: 'block', fontSize: '13px', fontWeight: 'bold', color: '#0f172a', marginBottom: '6px' }}>Lĩnh vực hoạt động</label>
             <input
@@ -488,7 +496,7 @@ export default function RecruiterProfile() {
           />
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '20px', marginBottom: '20px' }}>
           <div>
             <label style={{ display: 'block', fontSize: '13px', fontWeight: 'bold', color: '#0f172a', marginBottom: '6px' }}>Website Công ty</label>
             <input

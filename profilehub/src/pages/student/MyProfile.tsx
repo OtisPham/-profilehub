@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthProvider';
+import { useResponsive } from '../../hooks/useResponsive';
 import { supabase } from '../../services/supabase';
 import CertificateModal, { CertificateData } from '../../components/certificates/CertificateModal';
 import AchievementModal, { AchievementData } from '../../components/achievements/AchievementModal';
@@ -47,12 +48,139 @@ interface StudentProfile {
   university?: string;
   gpa?: string;
   skills?: string[];
+  github_url?: string | null;
+  username?: string;
   updated_at?: string;
+}
+
+interface ProfileFormValues {
+  full_name: string;
+  major: string;
+  university: string;
+  gpa: string;
+  bio: string;
+  skills: string;
+  github_url: string;
+}
+
+interface ProfileEditFormProps {
+  profile: StudentProfile | null;
+  savingProfile: boolean;
+  profileMessage: { type: string; text: string };
+  onSave: (values: ProfileFormValues) => Promise<void>;
+  onCancel: () => void;
+}
+
+/**
+ * Form chỉnh sửa thông tin cá nhân tách riêng state để tránh re-render toàn bộ trang hồ sơ
+ * (danh sách dự án, chứng chỉ, iframe PDF) trên mỗi lần gõ phím.
+ */
+function ProfileEditForm({
+  profile,
+  savingProfile,
+  profileMessage,
+  onSave,
+  onCancel,
+}: ProfileEditFormProps) {
+  const { isMobile } = useResponsive();
+  const [formData, setFormData] = useState<ProfileFormValues>(() => ({
+    full_name: profile?.full_name || '',
+    major: profile?.major || '',
+    university: profile?.university || 'Trường Đại học Bách Khoa',
+    gpa: profile?.gpa || '',
+    bio: profile?.bio || '',
+    skills: profile?.skills ? profile.skills.join(', ') : '',
+    github_url: profile?.github_url || '',
+  }));
+
+  useEffect(() => {
+    setFormData({
+      full_name: profile?.full_name || '',
+      major: profile?.major || '',
+      university: profile?.university || 'Trường Đại học Bách Khoa',
+      gpa: profile?.gpa || '',
+      bio: profile?.bio || '',
+      skills: profile?.skills ? profile.skills.join(', ') : '',
+      github_url: profile?.github_url || '',
+    });
+  }, [profile]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    void onSave(formData);
+  };
+
+  return (
+    <form onSubmit={handleSubmit} style={{ backgroundColor: '#ffffff', padding: isMobile ? '18px 16px' : '24px 30px', borderRadius: '16px', border: '1px solid #bfdbfe', boxShadow: '0 4px 12px rgba(37,99,235,0.08)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
+        <h3 style={{ margin: 0, fontSize: '16px', color: '#1e3a8a', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Edit3 size={16} /> Cập nhật Thông tin Cá nhân
+        </h3>
+        <button type="button" onClick={onCancel} style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer' }}><X size={18} /></button>
+      </div>
+
+      {profileMessage.text && (
+        <div style={{ padding: '10px 14px', marginBottom: '16px', borderRadius: '6px', fontSize: '13px', backgroundColor: '#fee2e2', color: '#991b1b' }}>
+          {profileMessage.text}
+        </div>
+      )}
+
+      <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
+        <div>
+          <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', marginBottom: '6px', color: '#334155' }}>Họ và tên *</label>
+          <input required type="text" value={formData.full_name} onChange={e => setFormData(prev => ({ ...prev, full_name: e.target.value }))} style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box', fontSize: '13px' }} />
+        </div>
+        <div>
+          <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', marginBottom: '6px', color: '#334155' }}>Trường Đại học</label>
+          <input type="text" value={formData.university} onChange={e => setFormData(prev => ({ ...prev, university: e.target.value }))} style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box', fontSize: '13px' }} />
+        </div>
+      </div>
+
+      <div style={{ marginBottom: '16px' }}>
+        <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', marginBottom: '6px', color: '#334155' }}>Chuyên ngành</label>
+        <input type="text" value={formData.major} onChange={e => setFormData(prev => ({ ...prev, major: e.target.value }))} style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box', fontSize: '13px' }} />
+      </div>
+
+      <div style={{ marginBottom: '16px' }}>
+        <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', marginBottom: '6px', color: '#334155' }}>Kỹ năng chuyên môn (Cách nhau bởi dấu phẩy)</label>
+        <input type="text" placeholder="React, TypeScript, Node.js, SQL, Git..." value={formData.skills} onChange={e => setFormData(prev => ({ ...prev, skills: e.target.value }))} style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box', fontSize: '13px' }} />
+      </div>
+
+      <div style={{ marginBottom: '16px' }}>
+        <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', marginBottom: '6px', color: '#334155' }}>
+          Liên kết tài khoản GitHub
+        </label>
+        <div style={{ position: 'relative' }}>
+          <input
+            type="text"
+            placeholder="https://github.com/ten-nguoi-dung"
+            value={formData.github_url}
+            onChange={e => setFormData(prev => ({ ...prev, github_url: e.target.value }))}
+            style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box', fontSize: '13px' }}
+          />
+        </div>
+        <span style={{ fontSize: '11px', color: '#64748b', marginTop: '4px', display: 'block' }}>
+          Hệ thống tự động đồng bộ khi bạn đăng nhập hoặc đăng ký bằng GitHub.
+        </span>
+      </div>
+
+      <div style={{ marginBottom: '20px' }}>
+        <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', marginBottom: '6px', color: '#334155' }}>Giới thiệu bản thân (Bio)</label>
+        <textarea rows={3} placeholder="Mô tả mục tiêu nghề nghiệp, thế mạnh, định hướng phát triển..." value={formData.bio} onChange={e => setFormData(prev => ({ ...prev, bio: e.target.value }))} style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box', fontSize: '13px' }} />
+      </div>
+
+      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+        <button type="button" onClick={onCancel} style={{ padding: '9px 18px', backgroundColor: '#f1f5f9', color: '#475569', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: '600', fontSize: '13px' }}>Hủy</button>
+        <button type="submit" disabled={savingProfile} style={{ padding: '9px 20px', backgroundColor: '#1e3a8a', color: 'white', border: 'none', borderRadius: '6px', cursor: savingProfile ? 'not-allowed' : 'pointer', opacity: savingProfile ? 0.7 : 1, fontWeight: '600', fontSize: '13px' }}>{savingProfile ? 'Đang lưu...' : 'Lưu thay đổi'}</button>
+      </div>
+    </form>
+  );
 }
 
 export default function MyProfile() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const { isMobile, isTablet } = useResponsive();
 
   // =================== PROFILE STATE ===================
   const [profile, setProfile] = useState<StudentProfile | null>(null);
@@ -60,14 +188,6 @@ export default function MyProfile() {
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileMessage, setProfileMessage] = useState({ type: '', text: '' });
-  const [formData, setFormData] = useState({
-    full_name: '',
-    major: '',
-    university: 'Trường Đại học Bách Khoa',
-    gpa: '',
-    bio: '',
-    skills: ''
-  });
 
   // =================== PROJECTS STATE ===================
   const [projects, setProjects] = useState<ProfileProjectData[]>([]);
@@ -87,67 +207,167 @@ export default function MyProfile() {
   // =================== VIEWER MODAL STATE (PDF/IMAGE) ===================
   const [viewingFileUrl, setViewingFileUrl] = useState<string | null>(null);
 
+  // =================== MOBILE COLLAPSIBLE UI STATE ===================
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [mobileActionsOpen, setMobileActionsOpen] = useState(false);
+  const [mobileStatsOpen, setMobileStatsOpen] = useState(false);
+
   // =================== SMART CV PARSER MODAL STATE ===================
   const [isImportCvModalOpen, setIsImportCvModalOpen] = useState(false);
 
   // Load Profile
   const fetchProfile = useCallback(async () => {
-    if (!user) return;
-    const { data } = await supabase.from('student_profiles').select('*').eq('id', user.id).single();
-    if (data) {
+    const userId = user?.id;
+    if (!userId) return;
+    const localKey = `student_profile_${userId}`;
+    const applyProfileData = (data: StudentProfile) => {
       setProfile(data);
-      setFormData({
-        full_name: data.full_name || '',
-        major: data.major || '',
-        university: data.university || 'Trường Đại học Bách Khoa',
-        gpa: data.gpa || '',
-        bio: data.bio || '',
-        skills: data.skills ? data.skills.join(', ') : ''
+    };
+
+    if (userId.startsWith('demo_')) {
+      try {
+        const raw = localStorage.getItem(localKey);
+        if (raw) {
+          applyProfileData(JSON.parse(raw));
+          return;
+        }
+      } catch {
+        // ignore corrupted local cache
+      }
+      applyProfileData({
+        id: userId,
+        full_name: user?.user_metadata?.full_name || 'Ứng viên Demo',
+        university: 'Trường Đại học Bách Khoa',
+        skills: []
       });
+      return;
     }
-  }, [user]);
+
+    try {
+      const { data, error } = await supabase
+        .from('student_profiles')
+        .select('*')
+        .eq('id', userId)
+        .maybeSingle();
+
+      if (!error && data) {
+        let merged = data;
+        if (merged.github_url === undefined) {
+          try {
+            const raw = localStorage.getItem(localKey);
+            if (raw) {
+              const cached = JSON.parse(raw) as StudentProfile;
+              if (cached.github_url) {
+                merged = { ...merged, github_url: cached.github_url };
+              }
+            }
+          } catch {
+            // ignore corrupted local cache
+          }
+        }
+        applyProfileData(merged);
+        return;
+      }
+    } catch (err) {
+      console.warn('[MyProfile] Lỗi tải hồ sơ từ Supabase, dùng fallback:', err);
+    }
+
+    try {
+      const raw = localStorage.getItem(localKey);
+      if (raw) {
+        applyProfileData(JSON.parse(raw));
+      }
+    } catch {
+      // ignore corrupted local cache
+    }
+  }, [user?.id, user?.user_metadata?.full_name]);
 
   // Load Projects
   const fetchProjects = useCallback(async () => {
-    if (!user) return;
-    const { data, error } = await supabase
-      .from('projects')
-      .select('*')
-      .eq('student_id', user.id)
-      .order('created_at', { ascending: false });
-
-    if (!error && data) {
-      setProjects(data.map(item => ({ ...item, tags: item.tags || [] })));
+    const userId = user?.id;
+    if (!userId) return;
+    if (userId.startsWith('demo_')) {
+      try {
+        const raw = localStorage.getItem(`profilehub_demo_projects_${userId}`);
+        const list = raw ? JSON.parse(raw) : [];
+        setProjects(Array.isArray(list) ? list.map((item: any) => ({ ...item, tags: item.tags || [] })) : []);
+      } catch {
+        setProjects([]);
+      }
+      return;
     }
-  }, [user]);
+    try {
+      const { data, error } = await supabase
+        .from('projects')
+        .select('*')
+        .eq('student_id', userId)
+        .order('created_at', { ascending: false });
+
+      if (!error && data) {
+        setProjects(data.map(item => ({ ...item, tags: item.tags || [] })));
+      }
+    } catch (err) {
+      console.warn('[MyProfile] Lỗi tải dự án:', err);
+    }
+  }, [user?.id]);
 
   // Load Certificates
   const fetchCertificates = useCallback(async () => {
-    if (!user) return;
-    const { data, error } = await supabase
-      .from('certificates')
-      .select('*')
-      .eq('user_id', user.id)
-      .order('created_at', { ascending: false });
-
-    if (!error && data) {
-      setCertificates(data);
+    const userId = user?.id;
+    if (!userId) return;
+    if (userId.startsWith('demo_')) {
+      try {
+        const raw = localStorage.getItem(`profilehub_demo_certificates_${userId}`);
+        const list = raw ? JSON.parse(raw) : [];
+        setCertificates(Array.isArray(list) ? list : []);
+      } catch {
+        setCertificates([]);
+      }
+      return;
     }
-  }, [user]);
+    try {
+      const { data, error } = await supabase
+        .from('certificates')
+        .select('*')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false });
+
+      if (!error && data) {
+        setCertificates(data);
+      }
+    } catch (err) {
+      console.warn('[MyProfile] Lỗi tải chứng chỉ:', err);
+    }
+  }, [user?.id]);
 
   // Load Achievements
   const fetchAchievements = useCallback(async () => {
-    if (!user) return;
-    const { data, error } = await supabase
-      .from('achievements')
-      .select('*')
-      .eq('user_id', user.id)
-      .order('created_at', { ascending: false });
-
-    if (!error && data) {
-      setAchievements(data);
+    const userId = user?.id;
+    if (!userId) return;
+    if (userId.startsWith('demo_')) {
+      try {
+        const raw = localStorage.getItem(`profilehub_demo_achievements_${userId}`);
+        const list = raw ? JSON.parse(raw) : [];
+        setAchievements(Array.isArray(list) ? list : []);
+      } catch {
+        setAchievements([]);
+      }
+      return;
     }
-  }, [user]);
+    try {
+      const { data, error } = await supabase
+        .from('achievements')
+        .select('*')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false });
+
+      if (!error && data) {
+        setAchievements(data);
+      }
+    } catch (err) {
+      console.warn('[MyProfile] Lỗi tải thành tích:', err);
+    }
+  }, [user?.id]);
 
   useEffect(() => {
     fetchProfile();
@@ -172,32 +392,75 @@ export default function MyProfile() {
   }, [fetchProfile, fetchProjects, fetchCertificates, fetchAchievements]);
 
   // Save Profile Info
-  const handleSaveProfile = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSaveProfile = async (values: ProfileFormValues) => {
+    if (!user?.id) {
+      setProfileMessage({ type: 'error', text: 'Phiên đăng nhập chưa sẵn sàng. Vui lòng thử lại.' });
+      return;
+    }
+
     setSavingProfile(true);
     setProfileMessage({ type: '', text: '' });
 
-    const skillsArray = formData.skills.split(',').map(s => s.trim()).filter(s => s !== '');
+    const skillsArray = values.skills.split(',').map(s => s.trim()).filter(s => s !== '');
+    const normalizedGithub = formatExternalUrl(values.github_url);
     const updates = {
-      id: user?.id,
-      full_name: formData.full_name,
-      major: formData.major,
-      university: formData.university,
-      gpa: formData.gpa,
-      bio: formData.bio,
+      id: user.id,
+      full_name: values.full_name.trim(),
+      major: values.major.trim(),
+      university: values.university.trim(),
+      gpa: values.gpa.trim(),
+      bio: values.bio,
       skills: skillsArray,
+      github_url: normalizedGithub || null,
       updated_at: new Date().toISOString()
     };
 
-    const { error } = await supabase.from('student_profiles').upsert(updates);
-
-    if (error) {
-      setProfileMessage({ type: 'error', text: 'Lỗi: ' + error.message });
-    } else {
-      await fetchProfile();
-      setIsEditingProfile(false);
+    const localKey = `student_profile_${user.id}`;
+    try {
+      localStorage.setItem(localKey, JSON.stringify(updates));
+    } catch {
+      // ignore storage quota errors
     }
-    setSavingProfile(false);
+
+    try {
+      if (user.id.startsWith('demo_')) {
+        setProfile(updates);
+        setIsEditingProfile(false);
+        return;
+      }
+
+      const upsertWithTimeout = async (payload: Record<string, unknown>) => {
+        const timeoutPromise = new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error('Kết nối máy chủ quá thời gian (12s). Vui lòng thử lại.')), 12000)
+        );
+        return Promise.race([
+          supabase.from('student_profiles').upsert(payload),
+          timeoutPromise,
+        ]);
+      };
+
+      let { error } = await upsertWithTimeout(updates);
+
+      // Fallback nếu bảng student_profiles trên Supabase chưa có cột github_url (lỗi schema cache)
+      if (error && /github_url|schema cache/i.test(error.message)) {
+        const { github_url: _omitGithub, ...fallbackUpdates } = updates;
+        const retry = await upsertWithTimeout(fallbackUpdates);
+        error = retry.error;
+      }
+
+      if (error) {
+        setProfileMessage({ type: 'error', text: 'Lỗi: ' + error.message });
+      } else {
+        setProfile(updates);
+        setIsEditingProfile(false);
+        void fetchProfile();
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Không thể kết nối máy chủ.';
+      setProfileMessage({ type: 'error', text: 'Lỗi lưu hồ sơ: ' + msg });
+    } finally {
+      setSavingProfile(false);
+    }
   };
 
   // Certificate Handlers
@@ -214,7 +477,15 @@ export default function MyProfile() {
   const handleDeleteCert = async (id: string | undefined) => {
     if (!id) return;
     if (window.confirm("Bạn có chắc chắn muốn xóa chứng chỉ này?")) {
-      await supabase.from('certificates').delete().eq('id', id);
+      if (user?.id?.startsWith('demo_')) {
+        const key = `profilehub_demo_certificates_${user.id}`;
+        try {
+          const list = JSON.parse(localStorage.getItem(key) || '[]').filter((c: any) => c.id !== id);
+          localStorage.setItem(key, JSON.stringify(list));
+        } catch {}
+      } else {
+        await supabase.from('certificates').delete().eq('id', id);
+      }
       fetchCertificates();
     }
   };
@@ -233,7 +504,15 @@ export default function MyProfile() {
   const handleDeleteProject = async (id: string | undefined) => {
     if (!id) return;
     if (window.confirm("Bạn có chắc chắn muốn xóa dự án này?")) {
-      await supabase.from('projects').delete().eq('id', id);
+      if (user?.id?.startsWith('demo_')) {
+        const key = `profilehub_demo_projects_${user.id}`;
+        try {
+          const list = JSON.parse(localStorage.getItem(key) || '[]').filter((p: any) => p.id !== id);
+          localStorage.setItem(key, JSON.stringify(list));
+        } catch {}
+      } else {
+        await supabase.from('projects').delete().eq('id', id);
+      }
       fetchProjects();
     }
   };
@@ -252,7 +531,15 @@ export default function MyProfile() {
   const handleDeleteAchieve = async (id: string | undefined) => {
     if (!id) return;
     if (window.confirm("Bạn có chắc chắn muốn xóa thành tích này?")) {
-      await supabase.from('achievements').delete().eq('id', id);
+      if (user?.id?.startsWith('demo_')) {
+        const key = `profilehub_demo_achievements_${user.id}`;
+        try {
+          const list = JSON.parse(localStorage.getItem(key) || '[]').filter((a: any) => a.id !== id);
+          localStorage.setItem(key, JSON.stringify(list));
+        } catch {}
+      } else {
+        await supabase.from('achievements').delete().eq('id', id);
+      }
       fetchAchievements();
     }
   };
@@ -276,6 +563,9 @@ export default function MyProfile() {
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
+    if (isMobile) {
+      setMobileNavOpen(false);
+    }
   };
 
   return (
@@ -288,50 +578,72 @@ export default function MyProfile() {
         zIndex: 30,
         backgroundColor: '#ffffff',
         borderBottom: '1px solid #e2e8f0',
-        padding: '0 30px',
-        height: '56px',
+        padding: isMobile ? '10px 16px' : '10px 30px',
+        minHeight: '56px',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
+        flexWrap: 'wrap',
+        gap: '10px',
         boxShadow: '0 1px 2px rgba(0,0,0,0.03)'
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#64748b' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: isMobile ? '100%' : 'auto', gap: '8px', fontSize: '13px', color: '#64748b' }}>
           <span style={{ fontWeight: '600', color: '#1e3a8a' }}>Hồ Sơ Năng Lực Toàn Diện</span>
-          <span>/</span>
-          <span>{user?.email}</span>
+          {!isMobile && <span>/</span>}
+          {!isMobile && <span>{user?.email}</span>}
+          {isMobile && (
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(prev => !prev)}
+              style={{
+                padding: '5px 10px',
+                borderRadius: '6px',
+                border: '1px solid #cbd5e1',
+                backgroundColor: mobileNavOpen ? '#eff6ff' : '#ffffff',
+                color: mobileNavOpen ? '#1d4ed8' : '#334155',
+                fontSize: '12px',
+                fontWeight: '600',
+                cursor: 'pointer'
+              }}
+            >
+              {mobileNavOpen ? 'Đóng mục lục ▴' : 'Mục lục ▾'}
+            </button>
+          )}
         </div>
 
-        {/* Quick Anchor Navigation */}
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          <button 
-            onClick={() => scrollToSection('sec-info')}
-            style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid #e2e8f0', backgroundColor: '#ffffff', color: '#334155', fontSize: '12px', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
-          >
-            <User size={13} color="#2563eb" /> Thông tin cá nhân
-          </button>
-          <button 
-            onClick={() => scrollToSection('sec-projects')}
-            style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid #e2e8f0', backgroundColor: '#ffffff', color: '#334155', fontSize: '12px', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
-          >
-            <FolderKanban size={13} color="#2563eb" /> Dự án ({projects.length})
-          </button>
-          <button 
-            onClick={() => scrollToSection('sec-certs')}
-            style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid #e2e8f0', backgroundColor: '#ffffff', color: '#334155', fontSize: '12px', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
-          >
-            <Award size={13} color="#059669" /> Chứng chỉ ({certificates.length})
-          </button>
-          <button 
-            onClick={() => scrollToSection('sec-achievements')}
-            style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid #e2e8f0', backgroundColor: '#ffffff', color: '#334155', fontSize: '12px', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
-          >
-            <Trophy size={13} color="#d97706" /> Thành tích ({achievements.length})
-          </button>
-        </div>
+        {/* Quick Anchor Navigation (Desktop/Tablet luôn hiện, Mobile chỉ hiện khi bấm Mục lục) */}
+        {(!isMobile || mobileNavOpen) && (
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', width: isMobile ? '100%' : 'auto' }}>
+            <button 
+              onClick={() => scrollToSection('sec-info')}
+              style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid #e2e8f0', backgroundColor: '#ffffff', color: '#334155', fontSize: '12px', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+            >
+              <User size={13} color="#2563eb" /> Thông tin cá nhân
+            </button>
+            <button 
+              onClick={() => scrollToSection('sec-projects')}
+              style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid #e2e8f0', backgroundColor: '#ffffff', color: '#334155', fontSize: '12px', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+            >
+              <FolderKanban size={13} color="#2563eb" /> Dự án ({projects.length})
+            </button>
+            <button 
+              onClick={() => scrollToSection('sec-certs')}
+              style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid #e2e8f0', backgroundColor: '#ffffff', color: '#334155', fontSize: '12px', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+            >
+              <Award size={13} color="#059669" /> Chứng chỉ ({certificates.length})
+            </button>
+            <button 
+              onClick={() => scrollToSection('sec-achievements')}
+              style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid #e2e8f0', backgroundColor: '#ffffff', color: '#334155', fontSize: '12px', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+            >
+              <Trophy size={13} color="#d97706" /> Thành tích ({achievements.length})
+            </button>
+          </div>
+        )}
       </header>
 
       {/* ===================== MAIN CONTAINER ===================== */}
-      <div style={{ maxWidth: '1140px', margin: '0 auto', padding: '24px 20px', display: 'flex', flexDirection: 'column', gap: '28px' }}>
+      <div style={{ maxWidth: '1140px', margin: '0 auto', padding: isMobile ? '16px 12px' : '24px 20px', display: 'flex', flexDirection: 'column', gap: isMobile ? '20px' : '28px' }}>
 
         {/* ===================== HERO CARD (LINKEDIN STYLE) ===================== */}
         <div id="sec-info" style={{
@@ -342,15 +654,15 @@ export default function MyProfile() {
           overflow: 'hidden'
         }}>
           {/* Cover gradient banner */}
-          <div style={{ height: '110px', background: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #38bdf8 100%)' }} />
+          <div style={{ height: isMobile ? '84px' : '110px', background: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #38bdf8 100%)' }} />
 
-          <div style={{ padding: '0 30px 24px 30px', marginTop: '-50px' }}>
+          <div style={{ padding: isMobile ? '0 16px 20px 16px' : '0 30px 24px 30px', marginTop: isMobile ? '-40px' : '-50px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px' }}>
               {/* Avatar & Basic Info */}
-              <div style={{ display: 'flex', gap: '20px', alignItems: 'flex-end' }}>
+              <div style={{ display: 'flex', gap: isMobile ? '14px' : '20px', alignItems: 'flex-end', flexWrap: 'wrap' }}>
                 <div style={{
-                  width: '100px',
-                  height: '100px',
+                  width: isMobile ? '80px' : '100px',
+                  height: isMobile ? '80px' : '100px',
                   borderRadius: '20px',
                   backgroundColor: '#ffffff',
                   border: '4px solid #ffffff',
@@ -358,7 +670,7 @@ export default function MyProfile() {
                   display: 'flex',
                   justifyContent: 'center',
                   alignItems: 'center',
-                  fontSize: '36px',
+                  fontSize: isMobile ? '28px' : '36px',
                   fontWeight: '700',
                   color: '#1e3a8a',
                   background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
@@ -379,13 +691,37 @@ export default function MyProfile() {
                 </div>
 
                 <div style={{ marginBottom: '4px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <h1 style={{ margin: 0, fontSize: '24px', fontWeight: '700', color: '#0f172a' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                    <h1 style={{ margin: 0, fontSize: isMobile ? '20px' : '24px', fontWeight: '700', color: '#0f172a' }}>
                       {profile?.full_name || 'Hồ sơ chưa cập nhật tên'}
                     </h1>
                     <span style={{ fontSize: '11px', fontWeight: '600', backgroundColor: '#fef3c7', color: '#b45309', padding: '3px 8px', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                       <ShieldCheck size={13} color="#d97706" /> Verified Candidate
                     </span>
+                    {profile?.github_url && (
+                      <a
+                        href={formatExternalUrl(profile.github_url)}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{
+                          fontSize: '11px',
+                          fontWeight: '600',
+                          backgroundColor: '#0f172a',
+                          color: '#ffffff',
+                          padding: '3px 10px',
+                          borderRadius: '12px',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '5px',
+                          textDecoration: 'none'
+                        }}
+                        title="Xem trang GitHub của ứng viên"
+                      >
+                        <Github size={12} color="#ffffff" />
+                        <span>GitHub</span>
+                        <ExternalLink size={10} color="#94a3b8" />
+                      </a>
+                    )}
                   </div>
                   <div style={{ fontSize: '14px', color: '#475569', fontWeight: '500', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <GraduationCap size={15} color="#64748b" />
@@ -397,27 +733,7 @@ export default function MyProfile() {
               </div>
 
               {/* Action buttons */}
-              <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                <button
-                  onClick={() => setIsImportCvModalOpen(true)}
-                  style={{
-                    padding: '8px 16px',
-                    borderRadius: '8px',
-                    border: 'none',
-                    background: 'linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)',
-                    color: '#ffffff',
-                    fontSize: '13px',
-                    fontWeight: '700',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    boxShadow: '0 2px 8px rgba(124, 58, 237, 0.25)'
-                  }}
-                  title="Tự động quét CV tải lên hoặc dán nội dung để điền hồ sơ"
-                >
-                  <Sparkles size={14} color="#fde047" /> Tải CV Tự Động Điền Hồ Sơ
-                </button>
+              <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', width: isMobile ? '100%' : 'auto' }}>
                 <button
                   onClick={() => setIsEditingProfile(!isEditingProfile)}
                   style={{
@@ -436,94 +752,103 @@ export default function MyProfile() {
                 >
                   <Edit3 size={14} /> {isEditingProfile ? 'Hủy chỉnh sửa' : 'Chỉnh sửa thông tin'}
                 </button>
-                <button
-                  onClick={() => navigate('/cv-builder')}
-                  style={{
-                    padding: '8px 16px',
-                    borderRadius: '8px',
-                    border: 'none',
-                    backgroundColor: '#1e3a8a',
-                    color: '#ffffff',
-                    fontSize: '13px',
-                    fontWeight: '600',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    boxShadow: '0 2px 4px rgba(30,58,138,0.2)'
-                  }}
-                >
-                  <Sparkles size={14} color="#93c5fd" /> Mở AI CV Builder
-                </button>
+                {isMobile && (
+                  <button
+                    type="button"
+                    onClick={() => setMobileActionsOpen(prev => !prev)}
+                    style={{
+                      padding: '8px 14px',
+                      borderRadius: '8px',
+                      border: '1px solid #cbd5e1',
+                      backgroundColor: mobileActionsOpen ? '#eff6ff' : '#f8fafc',
+                      color: mobileActionsOpen ? '#1d4ed8' : '#334155',
+                      fontSize: '13px',
+                      fontWeight: '600',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {mobileActionsOpen ? 'Thu gọn ▴' : 'Tác vụ khác ▾'}
+                  </button>
+                )}
+                {(!isMobile || mobileActionsOpen) && (
+                  <>
+                    <button
+                      onClick={() => {
+                        setIsImportCvModalOpen(true);
+                        if (isMobile) setMobileActionsOpen(false);
+                      }}
+                      style={{
+                        padding: '8px 16px',
+                        borderRadius: '8px',
+                        border: 'none',
+                        background: 'linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)',
+                        color: '#ffffff',
+                        fontSize: '13px',
+                        fontWeight: '700',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        boxShadow: '0 2px 8px rgba(124, 58, 237, 0.25)'
+                      }}
+                      title="Tự động quét CV tải lên hoặc dán nội dung để điền hồ sơ"
+                    >
+                      <Sparkles size={14} color="#fde047" /> Tải CV Tự Động Điền Hồ Sơ
+                    </button>
+                    <button
+                      onClick={() => navigate('/cv-builder')}
+                      style={{
+                        padding: '8px 16px',
+                        borderRadius: '8px',
+                        border: 'none',
+                        backgroundColor: '#1e3a8a',
+                        color: '#ffffff',
+                        fontSize: '13px',
+                        fontWeight: '600',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        boxShadow: '0 2px 4px rgba(30,58,138,0.2)'
+                      }}
+                    >
+                      <Sparkles size={14} color="#93c5fd" /> Mở AI CV Builder
+                    </button>
+                  </>
+                )}
               </div>
             </div>
 
-            {/* Quick Stats Ribbon */}
-            <div style={{ display: 'flex', gap: '12px', marginTop: '18px', paddingTop: '16px', borderTop: '1px solid #f1f5f9', flexWrap: 'wrap' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: '#1d4ed8', backgroundColor: '#dbeafe', padding: '6px 12px', borderRadius: '20px', fontWeight: '600' }}>
-                <FolderKanban size={14} /> {projects.length} Dự án thực tế
+            {/* Quick Stats Ribbon (ẩn trên mobile để giao diện gọn) */}
+            {!isMobile && (
+              <div style={{ display: 'flex', gap: '12px', marginTop: '18px', paddingTop: '16px', borderTop: '1px solid #f1f5f9', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: '#1d4ed8', backgroundColor: '#dbeafe', padding: '6px 12px', borderRadius: '20px', fontWeight: '600' }}>
+                  <FolderKanban size={14} /> {projects.length} Dự án thực tế
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: '#047857', backgroundColor: '#ecfdf5', padding: '6px 12px', borderRadius: '20px', fontWeight: '600' }}>
+                  <Award size={14} /> {certificates.length} Chứng chỉ & Bằng cấp
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: '#b45309', backgroundColor: '#fffbeb', padding: '6px 12px', borderRadius: '20px', fontWeight: '600' }}>
+                  <Trophy size={14} /> {achievements.length} Thành tích & Giải thưởng
+                </div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: '#047857', backgroundColor: '#ecfdf5', padding: '6px 12px', borderRadius: '20px', fontWeight: '600' }}>
-                <Award size={14} /> {certificates.length} Chứng chỉ & Bằng cấp
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: '#b45309', backgroundColor: '#fffbeb', padding: '6px 12px', borderRadius: '20px', fontWeight: '600' }}>
-                <Trophy size={14} /> {achievements.length} Thành tích & Giải thưởng
-              </div>
-            </div>
+            )}
           </div>
         </div>
 
         {/* ===================== EDIT FORM (NẾU ĐANG BẬT EDIT) ===================== */}
         {isEditingProfile && (
-          <form onSubmit={handleSaveProfile} style={{ backgroundColor: '#ffffff', padding: '24px 30px', borderRadius: '16px', border: '1px solid #bfdbfe', boxShadow: '0 4px 12px rgba(37,99,235,0.08)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
-              <h3 style={{ margin: 0, fontSize: '16px', color: '#1e3a8a', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Edit3 size={16} /> Cập nhật Thông tin Cá nhân
-              </h3>
-              <button type="button" onClick={() => setIsEditingProfile(false)} style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer' }}><X size={18} /></button>
-            </div>
-
-            {profileMessage.text && (
-              <div style={{ padding: '10px 14px', marginBottom: '16px', borderRadius: '6px', fontSize: '13px', backgroundColor: '#fee2e2', color: '#991b1b' }}>
-                {profileMessage.text}
-              </div>
-            )}
-
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
-              <div>
-                <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', marginBottom: '6px', color: '#334155' }}>Họ và tên *</label>
-                <input required type="text" value={formData.full_name} onChange={e => setFormData({ ...formData, full_name: e.target.value })} style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box', fontSize: '13px' }} />
-              </div>
-              <div>
-                <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', marginBottom: '6px', color: '#334155' }}>Trường Đại học</label>
-                <input type="text" value={formData.university} onChange={e => setFormData({ ...formData, university: e.target.value })} style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box', fontSize: '13px' }} />
-              </div>
-            </div>
-
-            <div style={{ marginBottom: '16px' }}>
-              <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', marginBottom: '6px', color: '#334155' }}>Chuyên ngành</label>
-              <input type="text" value={formData.major} onChange={e => setFormData({ ...formData, major: e.target.value })} style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box', fontSize: '13px' }} />
-            </div>
-
-            <div style={{ marginBottom: '16px' }}>
-              <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', marginBottom: '6px', color: '#334155' }}>Kỹ năng chuyên môn (Cách nhau bởi dấu phẩy)</label>
-              <input type="text" placeholder="React, TypeScript, Node.js, SQL, Git..." value={formData.skills} onChange={e => setFormData({ ...formData, skills: e.target.value })} style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box', fontSize: '13px' }} />
-            </div>
-
-            <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', marginBottom: '6px', color: '#334155' }}>Giới thiệu bản thân (Bio)</label>
-              <textarea rows={3} placeholder="Mô tả mục tiêu nghề nghiệp, thế mạnh, định hướng phát triển..." value={formData.bio} onChange={e => setFormData({ ...formData, bio: e.target.value })} style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box', fontSize: '13px' }} />
-            </div>
-
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
-              <button type="button" onClick={() => setIsEditingProfile(false)} style={{ padding: '9px 18px', backgroundColor: '#f1f5f9', color: '#475569', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: '600', fontSize: '13px' }}>Hủy</button>
-              <button type="submit" disabled={savingProfile} style={{ padding: '9px 20px', backgroundColor: '#1e3a8a', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: '600', fontSize: '13px' }}>{savingProfile ? 'Đang lưu...' : 'Lưu thay đổi'}</button>
-            </div>
-          </form>
+          <ProfileEditForm
+            profile={profile}
+            savingProfile={savingProfile}
+            profileMessage={profileMessage}
+            onSave={handleSaveProfile}
+            onCancel={() => setIsEditingProfile(false)}
+          />
         )}
 
         {/* ===================== SECTION 1: ABOUT & SKILLS DUAL CARDS ===================== */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1.8fr 1.2fr', gap: '24px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile || isTablet ? '1fr' : '1.8fr 1.2fr', gap: isMobile ? '16px' : '24px' }}>
           {/* Card About Me & Education */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <div style={{ backgroundColor: '#ffffff', borderRadius: '14px', padding: '24px', border: '1px solid #e2e8f0' }}>
@@ -578,39 +903,41 @@ export default function MyProfile() {
               </div>
             </div>
 
-            <div style={{ backgroundColor: '#ffffff', borderRadius: '14px', padding: '22px', border: '1px solid #e2e8f0', background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#1e3a8a', fontWeight: '700', fontSize: '14px', marginBottom: '8px' }}>
-                <FileText size={16} /> Đồng bộ sang CV Tuyển dụng
+            {!isMobile && (
+              <div style={{ backgroundColor: '#ffffff', borderRadius: '14px', padding: '22px', border: '1px solid #e2e8f0', background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#1e3a8a', fontWeight: '700', fontSize: '14px', marginBottom: '8px' }}>
+                  <FileText size={16} /> Đồng bộ sang CV Tuyển dụng
+                </div>
+                <p style={{ margin: '0 0 14px 0', fontSize: '12.5px', color: '#64748b', lineHeight: '1.6' }}>
+                  Toàn bộ thông tin cá nhân, bằng cấp và thành tích trên trang này sẽ được tự động đồng bộ sang AI CV Builder để tạo hồ sơ ứng tuyển.
+                </p>
+                <button
+                  onClick={() => navigate('/cv-builder')}
+                  style={{
+                    width: '100%',
+                    padding: '9px 14px',
+                    backgroundColor: '#eff6ff',
+                    color: '#1d4ed8',
+                    border: '1px solid #bfdbfe',
+                    borderRadius: '8px',
+                    fontWeight: '600',
+                    fontSize: '12.5px',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px'
+                  }}
+                >
+                  Mở AI CV Builder <ArrowUpRight size={14} />
+                </button>
               </div>
-              <p style={{ margin: '0 0 14px 0', fontSize: '12.5px', color: '#64748b', lineHeight: '1.6' }}>
-                Toàn bộ thông tin cá nhân, bằng cấp và thành tích trên trang này sẽ được tự động đồng bộ sang AI CV Builder để tạo hồ sơ ứng tuyển.
-              </p>
-              <button
-                onClick={() => navigate('/cv-builder')}
-                style={{
-                  width: '100%',
-                  padding: '9px 14px',
-                  backgroundColor: '#eff6ff',
-                  color: '#1d4ed8',
-                  border: '1px solid #bfdbfe',
-                  borderRadius: '8px',
-                  fontWeight: '600',
-                  fontSize: '12.5px',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px'
-                }}
-              >
-                Mở AI CV Builder <ArrowUpRight size={14} />
-              </button>
-            </div>
+            )}
           </div>
         </div>
 
         {/* ===================== SECTION 2: QUẢN LÝ DỰ ÁN & MINH CHỨNG KỸ NĂNG (PROJECTS) ===================== */}
-        <section id="sec-projects" style={{ backgroundColor: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '26px 30px', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+        <section id="sec-projects" style={{ backgroundColor: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: isMobile ? '18px 16px' : '26px 30px', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '22px', borderBottom: '1px solid #f1f5f9', paddingBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -618,12 +945,14 @@ export default function MyProfile() {
                   <FolderKanban size={18} />
                 </div>
                 <div>
-                  <h2 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: '#0f172a' }}>
+                  <h2 style={{ margin: 0, fontSize: isMobile ? '16px' : '18px', fontWeight: '700', color: '#0f172a' }}>
                     Quản Lý Dự Án & Bằng Chứng Năng Lực ({projects.length})
                   </h2>
-                  <div style={{ fontSize: '12.5px', color: '#64748b', marginTop: '2px' }}>
-                    Đồ án môn học, sản phẩm thực tế và dự án nghiên cứu minh chứng cho kỹ năng chuyên môn
-                  </div>
+                  {!isMobile && (
+                    <div style={{ fontSize: '12.5px', color: '#64748b', marginTop: '2px' }}>
+                      Đồ án môn học, sản phẩm thực tế và dự án nghiên cứu minh chứng cho kỹ năng chuyên môn
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -657,7 +986,7 @@ export default function MyProfile() {
               <button onClick={handleAddNewProject} style={{ padding: '7px 14px', backgroundColor: '#1e3a8a', color: 'white', border: 'none', borderRadius: '6px', fontSize: '12.5px', fontWeight: '600', cursor: 'pointer' }}>+ Thêm dự án ngay</button>
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '16px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '16px' }}>
               {projects.map((proj) => (
                 <div key={proj.id} style={{
                   backgroundColor: '#ffffff',
@@ -730,20 +1059,22 @@ export default function MyProfile() {
         </section>
 
         {/* ===================== SECTION 3: CHỨNG CHỈ & BẰNG CẤP (CERTIFICATES) ===================== */}
-        <section id="sec-certs" style={{ backgroundColor: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '26px 30px', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '22px', borderBottom: '1px solid #f1f5f9', paddingBottom: '16px' }}>
+        <section id="sec-certs" style={{ backgroundColor: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: isMobile ? '18px 16px' : '26px 30px', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '22px', borderBottom: '1px solid #f1f5f9', paddingBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: '#ecfdf5', color: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Award size={18} />
                 </div>
                 <div>
-                  <h2 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: '#0f172a' }}>
+                  <h2 style={{ margin: 0, fontSize: isMobile ? '16px' : '18px', fontWeight: '700', color: '#0f172a' }}>
                     Chứng Chỉ & Bằng Cấp ({certificates.length})
                   </h2>
-                  <div style={{ fontSize: '12.5px', color: '#64748b', marginTop: '2px' }}>
-                    Xác nhận học thuật, chứng chỉ chuyên môn quốc tế và văn bằng đào tạo
-                  </div>
+                  {!isMobile && (
+                    <div style={{ fontSize: '12.5px', color: '#64748b', marginTop: '2px' }}>
+                      Xác nhận học thuật, chứng chỉ chuyên môn quốc tế và văn bằng đào tạo
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -784,10 +1115,11 @@ export default function MyProfile() {
                   backgroundColor: '#f8fafc',
                   borderRadius: '12px',
                   border: '1px solid #d1fae5',
-                  padding: '20px 24px',
+                  padding: isMobile ? '16px' : '20px 24px',
                   display: 'flex',
-                  gap: '24px',
-                  alignItems: 'center',
+                  flexDirection: isMobile || isTablet ? 'column' : 'row',
+                  gap: isMobile ? '16px' : '24px',
+                  alignItems: isMobile || isTablet ? 'stretch' : 'center',
                   marginBottom: '22px'
                 }}>
                   <div style={{ flex: 1 }}>
@@ -826,7 +1158,7 @@ export default function MyProfile() {
                   <div 
                     onClick={() => featuredCert.image_url && setViewingFileUrl(featuredCert.image_url)}
                     style={{
-                      width: '240px',
+                      width: isMobile || isTablet ? '100%' : '240px',
                       height: '140px',
                       backgroundColor: '#ffffff',
                       borderRadius: '8px',
@@ -854,7 +1186,7 @@ export default function MyProfile() {
 
               {/* Other Certificates Grid */}
               {otherCerts.length > 0 && (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: '16px' }}>
                   {otherCerts.map((item) => (
                     <div key={item.id} style={{ backgroundColor: '#ffffff', borderRadius: '10px', border: '1px solid #e2e8f0', padding: '16px', display: 'flex', flexDirection: 'column' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
@@ -886,20 +1218,22 @@ export default function MyProfile() {
         </section>
 
         {/* ===================== SECTION 3: THÀNH TÍCH & KHEN THƯỞNG (ACHIEVEMENTS) ===================== */}
-        <section id="sec-achievements" style={{ backgroundColor: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '26px 30px', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '22px', borderBottom: '1px solid #f1f5f9', paddingBottom: '16px' }}>
+        <section id="sec-achievements" style={{ backgroundColor: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: isMobile ? '18px 16px' : '26px 30px', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '22px', borderBottom: '1px solid #f1f5f9', paddingBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: '#fffbeb', color: '#d97706', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Trophy size={18} />
                 </div>
                 <div>
-                  <h2 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: '#0f172a' }}>
+                  <h2 style={{ margin: 0, fontSize: isMobile ? '16px' : '18px', fontWeight: '700', color: '#0f172a' }}>
                     Thành Tích & Khen Thưởng ({achievements.length})
                   </h2>
-                  <div style={{ fontSize: '12.5px', color: '#64748b', marginTop: '2px' }}>
-                    Giải thưởng học thuật, cuộc thi Hackathon và thành tích nghiên cứu khoa học
-                  </div>
+                  {!isMobile && (
+                    <div style={{ fontSize: '12.5px', color: '#64748b', marginTop: '2px' }}>
+                      Giải thưởng học thuật, cuộc thi Hackathon và thành tích nghiên cứu khoa học
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -925,8 +1259,33 @@ export default function MyProfile() {
             </button>
           </div>
 
-          {/* Mini Stats Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '14px', marginBottom: '22px' }}>
+          {/* Mini Stats Grid (Trên mobile thu gọn thành nút bấm mới mở) */}
+          {isMobile && (
+            <button
+              type="button"
+              onClick={() => setMobileStatsOpen(prev => !prev)}
+              style={{
+                width: '100%',
+                marginBottom: mobileStatsOpen ? '14px' : '18px',
+                padding: '9px 14px',
+                borderRadius: '8px',
+                border: '1px solid #fde68a',
+                backgroundColor: '#fffbeb',
+                color: '#92400e',
+                fontSize: '12.5px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center'
+              }}
+            >
+              <span>Thống kê thành tích ({stats.total} giải thưởng)</span>
+              <span>{mobileStatsOpen ? 'Thu gọn ▴' : 'Xem chi tiết ▾'}</span>
+            </button>
+          )}
+          {(!isMobile || mobileStatsOpen) && (
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)', gap: '14px', marginBottom: '22px' }}>
             <div style={{ backgroundColor: '#f8fafc', padding: '14px 18px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
               <div style={{ fontSize: '11.5px', color: '#64748b', fontWeight: '600' }}>TỔNG GIẢI THƯỞNG</div>
               <div style={{ fontSize: '24px', fontWeight: '700', color: '#0f172a', margin: '4px 0' }}>{stats.total}</div>
@@ -948,6 +1307,7 @@ export default function MyProfile() {
               <div style={{ fontSize: '11px', color: '#b45309' }}>Xác thực chữ ký số</div>
             </div>
           </div>
+          )}
 
           {achievements.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '40px 20px', backgroundColor: '#f8fafc', borderRadius: '12px', border: '1px dashed #cbd5e1' }}>
@@ -964,10 +1324,11 @@ export default function MyProfile() {
                   backgroundColor: '#fffdf5',
                   borderRadius: '12px',
                   border: '1px solid #fef3c7',
-                  padding: '20px 24px',
+                  padding: isMobile ? '16px' : '20px 24px',
                   display: 'flex',
-                  gap: '24px',
-                  alignItems: 'center',
+                  flexDirection: isMobile || isTablet ? 'column' : 'row',
+                  gap: isMobile ? '16px' : '24px',
+                  alignItems: isMobile || isTablet ? 'stretch' : 'center',
                   marginBottom: '22px'
                 }}>
                   <div style={{ flex: 1 }}>
@@ -1005,7 +1366,7 @@ export default function MyProfile() {
                     <div 
                       onClick={() => setViewingFileUrl(featuredAchieve.image_url || null)}
                       style={{
-                        width: '240px',
+                        width: isMobile || isTablet ? '100%' : '240px',
                         height: '140px',
                         backgroundColor: '#ffffff',
                         borderRadius: '8px',
@@ -1030,7 +1391,7 @@ export default function MyProfile() {
 
               {/* Other Achievements Grid */}
               {otherAchieves.length > 0 && (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: '16px' }}>
                   {otherAchieves.map((item) => (
                     <div key={item.id} style={{ backgroundColor: '#ffffff', borderRadius: '10px', border: '1px solid #e2e8f0', padding: '16px', display: 'flex', flexDirection: 'column' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
@@ -1066,35 +1427,41 @@ export default function MyProfile() {
       </div>
 
       {/* ===================== MODALS ===================== */}
-      <AddProjectModal
-        isOpen={isProjectModalOpen}
-        onClose={() => setIsProjectModalOpen(false)}
-        onSuccess={() => {
-          setIsProjectModalOpen(false);
-          fetchProjects();
-        }}
-        editData={selectedProject}
-      />
+      {isProjectModalOpen && (
+        <AddProjectModal
+          isOpen={isProjectModalOpen}
+          onClose={() => setIsProjectModalOpen(false)}
+          onSuccess={() => {
+            setIsProjectModalOpen(false);
+            fetchProjects();
+          }}
+          editData={selectedProject}
+        />
+      )}
 
-      <CertificateModal
-        isOpen={isCertModalOpen}
-        onClose={() => setIsCertModalOpen(false)}
-        onSuccess={() => {
-          setIsCertModalOpen(false);
-          fetchCertificates();
-        }}
-        editData={selectedCert}
-      />
+      {isCertModalOpen && (
+        <CertificateModal
+          isOpen={isCertModalOpen}
+          onClose={() => setIsCertModalOpen(false)}
+          onSuccess={() => {
+            setIsCertModalOpen(false);
+            fetchCertificates();
+          }}
+          editData={selectedCert}
+        />
+      )}
 
-      <AchievementModal
-        isOpen={isAchieveModalOpen}
-        onClose={() => setIsAchieveModalOpen(false)}
-        onSuccess={() => {
-          setIsAchieveModalOpen(false);
-          fetchAchievements();
-        }}
-        editData={selectedAchieve}
-      />
+      {isAchieveModalOpen && (
+        <AchievementModal
+          isOpen={isAchieveModalOpen}
+          onClose={() => setIsAchieveModalOpen(false)}
+          onSuccess={() => {
+            setIsAchieveModalOpen(false);
+            fetchAchievements();
+          }}
+          editData={selectedAchieve}
+        />
+      )}
 
       {/* PDF / Image Viewer Modal */}
       {viewingFileUrl && (
@@ -1123,16 +1490,18 @@ export default function MyProfile() {
       )}
 
       {/* Smart CV Parser & Auto-Populate Modal */}
-      <ImportCvToProfileModal
-        isOpen={isImportCvModalOpen}
-        onClose={() => setIsImportCvModalOpen(false)}
-        onProfileUpdated={() => {
-          fetchProfile();
-          fetchProjects();
-          fetchCertificates();
-          fetchAchievements();
-        }}
-      />
+      {isImportCvModalOpen && (
+        <ImportCvToProfileModal
+          isOpen={isImportCvModalOpen}
+          onClose={() => setIsImportCvModalOpen(false)}
+          onProfileUpdated={() => {
+            fetchProfile();
+            fetchProjects();
+            fetchCertificates();
+            fetchAchievements();
+          }}
+        />
+      )}
 
     </div>
   );

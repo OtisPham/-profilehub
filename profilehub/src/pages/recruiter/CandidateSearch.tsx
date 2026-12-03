@@ -256,7 +256,7 @@ export default function CandidateSearch() {
           </div>
         </header>
 
-        <div style={{ padding: '30px', maxWidth: '1200px', margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
+        <div className="w-full max-w-[1200px] mx-auto px-3 py-4 sm:px-6 sm:py-6 md:p-[30px] box-border">
           
           <div style={{ marginBottom: '25px' }}>
             <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#8b5cf6', letterSpacing: '1px', marginBottom: '5px' }}>VERIFIED TALENT REPOSITORY</div>
@@ -648,7 +648,7 @@ export default function CandidateSearch() {
             <div style={{ padding: '30px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
               
               {/* Highlight Metrics */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '15px', backgroundColor: '#f8fafc', padding: '16px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '15px', backgroundColor: '#f8fafc', padding: '16px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
                 <div>
                   <div style={{ fontSize: '11px', color: '#64748b', fontWeight: 'bold', textTransform: 'uppercase' }}>Điểm GPA Học Tập</div>
                   <div style={{ fontSize: '18px', fontWeight: 'bold', color: '#047857', marginTop: '2px' }}>🎯 {selectedCvCandidate.gpa}</div>

@@ -242,7 +242,7 @@ export default function RecruiterDashboard() {
         </header>
 
         {/* Dashboard Content Body */}
-        <div style={{ padding: '30px', maxWidth: '1400px', margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
+        <div className="w-full max-w-[1400px] mx-auto px-3 py-4 sm:px-6 sm:py-6 md:p-[30px] box-border">
           
           {/* Welcome Banner */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '25px' }}>
@@ -295,7 +295,7 @@ export default function RecruiterDashboard() {
           )}
 
           {/* 1. Executive Recruitment KPI Cockpit (5 Metrics) */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '16px', marginBottom: '30px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 170px), 1fr))', gap: '16px', marginBottom: '30px' }}>
             
             <div style={{ backgroundColor: 'white', padding: '18px', borderRadius: '12px', border: '1px solid #e2e8f0', borderTop: '4px solid #1e3a8a', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
@@ -642,7 +642,7 @@ export default function RecruiterDashboard() {
               ⏳ Đang tải ứng viên tài năng...
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '20px' }}>
               {candidates.map(candidate => (
                 <div key={candidate.id} style={{ backgroundColor: 'white', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 2px 6px rgba(0,0,0,0.02)' }}>
                   <div>
