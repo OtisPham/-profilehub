@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useState, useMemo, useCallback, useRef, type ReactNode } from 'react';
 import { 
   getSolarInfo, 
   isDaytime, 
@@ -84,10 +84,22 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return getSolarInfo().isDaylight ? 'light' : 'dark';
   });
 
+  const isFirstThemeRender = useRef(true);
+
   // Áp dụng class 'dark' lên thẻ <html> và lưu vào localStorage
   useEffect(() => {
+    let transitionTimer: ReturnType<typeof setTimeout> | undefined;
+
     if (typeof document !== 'undefined') {
       const root = document.documentElement;
+      if (!isFirstThemeRender.current) {
+        root.classList.add('theme-transitioning');
+        transitionTimer = setTimeout(() => {
+          root.classList.remove('theme-transitioning');
+        }, 320);
+      }
+      isFirstThemeRender.current = false;
+
       if (theme === 'dark') {
         root.classList.add('dark');
       } else {
@@ -114,13 +126,22 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         })
       );
     }
+    return () => {
+      if (transitionTimer) clearTimeout(transitionTimer);
+    };
   }, [theme, preference]);
 
   // Cập nhật chu kỳ Mặt Trời theo thời gian thực (real-time sync)
   useEffect(() => {
     const updateSolarStatus = () => {
       const current = getSolarInfo();
-      setSolarInfo(current);
+      setSolarInfo(prev =>
+        prev.isDaylight === current.isDaylight &&
+        prev.phase === current.phase &&
+        prev.phaseLabel === current.phaseLabel
+          ? prev
+          : current
+      );
 
       // Nếu đang ở chế độ 'solar' (mặc định), tự động chuyển đổi theme theo chu kỳ mặt trời
       if (preference === 'solar') {
@@ -164,18 +185,20 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     };
   }, [preference]);
 
-  const toggleTheme = () => {
-    const nextTheme: ThemeMode = theme === 'dark' ? 'light' : 'dark';
-    setThemeState(nextTheme);
-    setPreferenceState(nextTheme);
-  };
+  const toggleTheme = useCallback(() => {
+    setThemeState(prev => {
+      const nextTheme: ThemeMode = prev === 'dark' ? 'light' : 'dark';
+      setPreferenceState(nextTheme);
+      return nextTheme;
+    });
+  }, []);
 
-  const setTheme = (newTheme: ThemeMode) => {
+  const setTheme = useCallback((newTheme: ThemeMode) => {
     setThemeState(newTheme);
     setPreferenceState(newTheme);
-  };
+  }, []);
 
-  const setPreference = (newPref: ThemePreference) => {
+  const setPreference = useCallback((newPref: ThemePreference) => {
     setPreferenceState(newPref);
     if (newPref === 'solar') {
       const current = getSolarInfo();
@@ -184,25 +207,28 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     } else {
       setThemeState(newPref);
     }
-  };
+  }, []);
 
-  const resetToSolar = () => {
+  const resetToSolar = useCallback(() => {
     setPreference('solar');
-  };
+  }, [setPreference]);
+
+  const contextValue = useMemo(
+    () => ({
+      theme,
+      isDark: theme === 'dark',
+      preference,
+      solarInfo,
+      toggleTheme,
+      setTheme,
+      setPreference,
+      resetToSolar,
+    }),
+    [theme, preference, solarInfo, toggleTheme, setTheme, setPreference, resetToSolar]
+  );
 
   return (
-    <ThemeContext.Provider
-      value={{
-        theme,
-        isDark: theme === 'dark',
-        preference,
-        solarInfo,
-        toggleTheme,
-        setTheme,
-        setPreference,
-        resetToSolar,
-      }}
-    >
+    <ThemeContext.Provider value={contextValue}>
       {children}
     </ThemeContext.Provider>
   );

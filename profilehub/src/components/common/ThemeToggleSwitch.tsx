@@ -115,7 +115,7 @@ export default function ThemeToggleSwitch({
 
         {/* Viên bi / Cần gạt trượt (Sliding Knob) */}
         <span
-          className={`rounded-full shadow-md flex items-center justify-center transform transition-transform duration-300 cubic-bezier(0.4, 0, 0.2, 1) ${
+          className={`rounded-full shadow-md flex items-center justify-center transform transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             sizeConfig.knob
           } ${
             isDark

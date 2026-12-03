@@ -370,6 +370,29 @@ img, video, svg {
   max-width: 100%;
 }
 
+/* Đồng bộ chuyển màu mượt mà trên toàn bộ thành phần khi gạt Sáng / Tối */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition:
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    fill 0.22s ease,
+    stroke 0.22s ease,
+    box-shadow 0.28s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transitioning,
+  html.theme-transitioning *,
+  html.theme-transitioning *::before,
+  html.theme-transitioning *::after {
+    transition: none !important;
+  }
+}
+
 @media (max-width: 767px) {
   .recharts-wrapper,
   table {
